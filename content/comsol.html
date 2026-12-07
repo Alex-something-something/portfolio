@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMSOL: Flow Past a Sphere | Alexander Tong</title>
+    <link rel="stylesheet" href="Gemini_CSS.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        .project-header { padding: 100px 10% 50px; background: #111; border-bottom: 1px solid #333; }
+        .project-header h1 { font-size: 3rem; margin-bottom: 15px; }
+        .project-header h1 span { color: #E63946; }
+        .content-section { padding: 50px 10%; display: flex; flex-wrap: wrap; gap: 40px; border-bottom: 1px solid #222; }
+        .text-block { flex: 1; min-width: 300px; }
+        .text-block h2 { color: #E63946; margin-bottom: 20px; font-size: 1.8rem; }
+        .text-block ul { margin-left: 20px; margin-top: 15px; }
+        .text-block li { margin-bottom: 10px; color: #ccc; }
+        .image-block { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; }
+        .img-placeholder { width: 100%; background-color: #222; border: 1px dashed #555; min-height: 250px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 0.9rem; text-align: center; padding: 20px; background-size: cover; background-position: center; }
+        .caption { font-size: 0.8rem; color: #888; text-align: center; margin-top: -10px; }
+    </style>
+
+    <style>
+        /* Shared presentation overrides; the original stylesheet is preserved. */
+        html { scroll-padding-top: 120px; }
+        body { overflow-wrap: break-word; }
+        nav { gap: 24px; padding-top: 24px; padding-bottom: 24px; }
+        nav ul { flex-wrap: wrap; gap: 12px 24px; }
+        nav ul li { margin-left: 0; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid #E63946; outline-offset: 5px; }
+        .project-header { padding: 64px 10% 36px; }
+        .project-header h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; max-width: 1000px; }
+        .project-header .project-meta-line { color: #bbb; margin: 0 0 20px; font-size: .95rem; }
+        .project-header .project-overview { color: #ccc; max-width: 800px; }
+        .project-header .back-link { margin-bottom: 24px; }
+        .content-section { padding: 40px 10%; gap: 36px; }
+        .text-block, .image-block { min-width: 0; flex: 1 1 320px; }
+        .text-block h2 { font-size: 1.5rem; }
+        .text-block p + p { margin-top: 16px; }
+        .img-placeholder { min-height: 120px !important; color: #aaa; border-color: #444; }
+        .caption { font-size: .85rem; color: #aaa; line-height: 1.5; }
+        footer { padding: 40px 10% !important; margin-top: 0 !important; }
+        @media (max-width: 1000px) {
+            nav { flex-wrap: wrap; }
+            nav .logo { font-size: .9rem; }
+            .hero { gap: 28px; }
+            .headshot-img { width: 240px; height: 240px; }
+        }
+        @media (max-width: 650px) {
+            html { scroll-padding-top: 160px; }
+            nav { padding: 18px 6%; gap: 14px; }
+            nav .logo span { display: block; font-size: .75rem; }
+            nav ul { gap: 10px 16px; }
+            nav ul li a { font-size: .75rem; }
+            .hero { flex-direction: column; align-items: flex-start; padding: 40px 6%; min-height: 0; }
+            .hero h1 { font-size: 3rem; }
+            .hero p { font-size: 1rem; }
+            .hero-headshot { align-self: center; }
+            .headshot-img { width: 200px; height: 200px; }
+            .hero .btn { padding: 10px 18px; }
+            .project-grid, .content-section, .project-header { padding-left: 6%; padding-right: 6%; }
+            .project-grid { padding-top: 48px; padding-bottom: 48px; }
+            .container { grid-template-columns: minmax(0, 1fr); }
+            .text-block, .image-block { flex-basis: 100%; }
+            footer { padding: 32px 6% !important; }
+            #contact > div > div:last-child { flex-wrap: wrap; gap: 24px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+            .fade-in-up, .scroll-fade { opacity: 1; transform: none; }
+        }
+    </style>
+    <style>
+        /* Final layout review: readable footers and consistent mobile spacing. */
+        nav { background: #080808; }
+        footer { color: #aaa !important; }
+        .back-link { min-height: 44px; display: inline-flex; align-items: center; }
+        @media (max-width: 650px) {
+            .project-header { padding-top: 36px; padding-bottom: 28px; }
+            .project-header h1 { font-size: 1.75rem; }
+            .project-header .back-link { margin-bottom: 16px; }
+            .project-hero-media { padding-left: 6% !important; padding-right: 6% !important; }
+            .content-section { padding-top: 32px; padding-bottom: 32px; gap: 24px; }
+            .content-section > .text-block { order: 0; }
+            .content-section > .image-block { order: 1; }
+        }
+    </style>
+    <style>
+        .media-slot { position: relative; overflow: hidden; }
+        .media-slot .media-filename { display: block; padding: 16px; color: #aaa; font-size: .8rem; line-height: 1.6; text-align: center; overflow-wrap: anywhere; }
+        .media-slot.has-media > .media-filename { display: none; }
+        .media-slot > img, .media-slot > video { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; }
+        .img-placeholder.media-slot.has-media { padding: 0; border-style: solid; background: #151515; }
+        .card-img.media-slot { padding: 0; }
+        .card-img.media-slot > img { width: 100%; height: 100%; object-fit: cover; }
+        .card-img.media-slot[data-fit="contain"] > img { object-fit: contain; }
+        .headshot-img.media-slot > img { width: 100%; height: 100%; object-fit: cover; object-position: 62% center; }
+    </style>
+    <script src="portfolio-media.js" defer></script>
+    <style>
+        .ui-arrow { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .back-link { gap: 8px; }
+    </style>
+<style>
+    .comsol .project-overview { max-width: 860px; }
+    .comsol .comsol-ownership { max-width: 860px; margin-top: 22px; padding-left: 16px; border-left: 2px solid #E63946; color: #ddd; }
+    .comsol-report-link { margin-top: 24px; }
+    .comsol-report-link a { display: inline-block; padding: 10px 14px; border: 1px solid #E63946; border-radius: 4px; color: #fff; text-decoration: none; }
+    .comsol-team { color: #aaa; font-size: .85rem; margin-top: 16px; }
+    .comsol .comsol-evidence { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
+    .comsol .comsol-finding { color: #fff; font-size: 1.08rem; }
+    .comsol .comsol-finding strong { color: #E63946; }
+    .comsol .comsol-evidence .text-block, .comsol .image-block, .comsol .media-slide { min-width: 0; }
+    .comsol .image-block { width: 100%; }
+    .comsol .caption { margin: 12px 0 0; text-align: left; }
+    .comsol .img-placeholder.media-slot { background: #fff; }
+    .comsol .comsol-pressure-plots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .comsol .comsol-details { width: 100%; max-width: 1000px; }
+    .comsol .comsol-details > summary { cursor: pointer; color: #fff; font-size: 1.1rem; font-weight: 700; min-height: 44px; }
+    .comsol .comsol-details[open] > summary { margin-bottom: 22px; }
+    .comsol .comsol-details p { color: #ccc; margin-top: 16px; }
+    .comsol .comsol-details h3 { color: #fff; font-size: 1rem; margin: 24px 0 12px; }
+    .comsol .comsol-details ul { color: #ccc; margin-left: 20px; }
+    .comsol .comsol-details li { margin-bottom: 12px; }
+    .comsol .engineering-table { min-width: 0; table-layout: fixed; }
+    .comsol .engineering-table th, .comsol .engineering-table td { padding: 12px; }
+    .comsol .engineering-table caption { text-align: left; color: #bbb; padding: 12px; }
+    .comsol .engineering-table th[scope="row"] { color: #ccc; font-weight: 400; text-transform: none; letter-spacing: normal; }
+    .comsol .comsol-case-re { display: block; color: #aaa; font-size: .8rem; }
+    .comsol .comsol-details figure { max-width: 900px; margin-top: 20px; }
+    @media (max-width: 1000px) { .comsol .comsol-evidence { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 650px) {
+        .comsol .comsol-pressure-plots { grid-template-columns: minmax(0, 1fr); }
+        .comsol .engineering-table th, .comsol .engineering-table td { padding: 10px 7px; font-size: .76rem; }
+        .comsol .engineering-table th[scope="col"] { letter-spacing: 0; text-transform: none; }
+    }
+</style>
+</head>
+<body>
+<nav><div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">ALEXANDER TONG <span>// MECHE</span></a></div></nav>
+<header class="project-header">
+    <a href="index.html#projects" class="back-link"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> Additional Projects</a>
+    <h1>COMSOL <span>Flow Past a Sphere</span></h1>
+    <p class="project-meta-line">Boston University · ME 303 · Fall 2026 · Course CFD study</p>
+    <p class="project-overview">Used COMSOL to calculate pressure and drag on a sphere in silicone oil and water, then compared four flow cases with analytical predictions.</p>
+    <p class="comsol-ownership"><strong>My work:</strong> Set up and ran the 2-D axisymmetric models, integrated surface stress to calculate drag, normalized the pressure data, produced comparison plots, and wrote the report.</p>
+    <p class="comsol-report-link"><a href="Reports/ME303_Flow_Past_a_Sphere.pdf" target="_blank" rel="noopener noreferrer">Team report &amp; prelab (PDF) &#8599;</a></p>
+    <p class="comsol-team">Three-person course lab with Aidan Del Rosario and Sydney Le. Geometry, physics setup, and comparison cases were supplied by the course.</p>
+</header>
+<section class="content-section comsol-evidence" id="drag-comparison">
+    <div class="text-block">
+        <h2>Drag Across Four Flow Cases</h2>
+        <p class="comsol-finding">Increasing oil inlet speed tenfold increased drag tenfold, as Stokes' law predicts. Both oil runs were <strong>20.7% above the predicted drag</strong>.</p>
+        <p>This separated two conclusions: the model captured the expected speed dependence, while the drag magnitude still needed investigation.</p>
+        <p>The water runs had greater inertial effects. Their departure from Stokes' law was expected because that approximation assumes viscous forces dominate.</p>
+    </div>
+    <div class="image-block"><figure class="media-slide">
+        <div class="img-placeholder media-slot" data-media="Pictures/COMSOL/Drag-Coefficient.png" data-media-type="image" data-fit="contain" data-alt="Four COMSOL drag coefficients on logarithmic axes; both oil points are about 21 percent above the Stokes reference"><span class="media-filename">Pictures/COMSOL/Drag-Coefficient.png</span></div>
+        <figcaption class="caption">Drag coefficient (normalized drag) versus Reynolds number (inertial relative to viscous effects). The Stokes reference applies to the two low-Re oil cases.</figcaption>
+    </figure></div>
+</section>
+<section class="content-section media-below" id="pressure-comparison">
+    <div class="text-block">
+        <h2>Surface Pressure Comparisons</h2>
+        <p>The two oil pressure curves nearly overlapped after normalization, but their fitted amplitude was about 20% above theory. Changing the pressure reference can shift the curves vertically; it cannot explain the amplitude difference.</p>
+        <p>Water pressure approached the ideal, inviscid prediction at the front of the sphere but differed at the rear. The model showed a viscous wake and finite drag, effects excluded by potential-flow theory.</p>
+    </div>
+    <div class="image-block comsol-pressure-plots">
+        <figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/COMSOL/Oil-Surface-Pressure.png" data-media-type="image" data-fit="contain" data-alt="Normalized oil pressure curves at Re 0.001 and 0.01 nearly overlap but have greater amplitude than creeping-flow theory"><span class="media-filename">Pictures/COMSOL/Oil-Surface-Pressure.png</span></div><figcaption class="caption">Oil: normalized pressure curves nearly overlap despite a tenfold change in speed.</figcaption></figure>
+        <figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/COMSOL/Water-Surface-Pressure.png" data-media-type="image" data-fit="contain" data-alt="Normalized water pressure at Re 100 and 1000 shows front stagnation values near potential-flow theory and different rear recovery"><span class="media-filename">Pictures/COMSOL/Water-Surface-Pressure.png</span></div><figcaption class="caption">Water: agreement near the front does not extend to rear pressure recovery.</figcaption></figure>
+    </div>
+</section>
+<section class="content-section" id="model-confidence">
+    <div class="text-block">
+        <h2>Scope &amp; Next Checks</h2>
+        <p>This stationary, axisymmetric course model does not capture unsteady or asymmetric flow. The report does not establish mesh or domain independence. Mesh refinement and larger-domain runs would be needed to investigate the oil discrepancy; its cause remains unresolved.</p>
+    </div>
+</section>
+<section class="content-section" id="methods">
+    <details class="comsol-details">
+        <summary>Model setup, numerical results &amp; supporting vorticity view</summary>
+        <p>The models used incompressible, Newtonian flow, the Laminar Flow interface, a Stationary study, and a physics-controlled mesh. The four cases were silicone oil at Re = 0.001 and 0.01, and water at Re = 100 and 1000. Solver-residual checks and numerical uncertainty were not documented in the report.</p>
+        <h3>Setup &amp; processing</h3>
+        <ul>
+            <li><strong>Geometry and boundaries:</strong> A 1 cm radius sphere in a cylindrical fluid domain of radius 0.125 m and length 0.5 m; uniform inlet, zero-gauge-pressure outlet, no slip on the sphere, axial symmetry, and an outer wall moving at inlet speed.</li>
+            <li><strong>Force extraction:</strong> Integrated axial total stress over the sphere with COMSOL's axisymmetric surface integral enabled, including the 2πr surface weighting.</li>
+            <li><strong>Pressure processing:</strong> Exported 191 surface points per run, converted reversed arc length to polar angle using θ = s/a, subtracted the inlet pressure, and normalized by μU/a for oil and ρU²/2 for water.</li>
+        </ul>
+        <div class="engineering-table-wrap"><table class="engineering-table">
+            <caption>Drag coefficients rounded for display; numerical uncertainty was not quantified.</caption>
+            <thead><tr><th scope="col">Flow case</th><th scope="col">COMSOL C<sub>D</sub></th><th scope="col">Stokes reference</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Oil<span class="comsol-case-re">Re = 0.001</span></th><td>2.90 × 10<sup>4</sup></td><td>2.40 × 10<sup>4</sup></td></tr>
+                <tr><th scope="row">Oil<span class="comsol-case-re">Re = 0.01</span></th><td>2.90 × 10<sup>3</sup></td><td>2.40 × 10<sup>3</sup></td></tr>
+                <tr><th scope="row">Water<span class="comsol-case-re">Re = 100</span></th><td>1.11</td><td>Outside regime</td></tr>
+                <tr><th scope="row">Water<span class="comsol-case-re">Re = 1000</span></th><td>0.446</td><td>Outside regime</td></tr>
+            </tbody>
+        </table></div>
+        <h3>Qualitative vorticity comparison</h3>
+        <figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/COMSOL/Vorticity-Comparison.png" data-media-type="image" data-fit="contain" data-alt="Original COMSOL vorticity magnitude and downward velocity arrows for oil at Re 0.001 and water at Re 1000"><span class="media-filename">Pictures/COMSOL/Vorticity-Comparison.png</span></div><figcaption class="caption">Oil at Re = 0.001 (left) and water at Re = 1000 (right). The original symmetric color legends and saturated ranges limit these images to qualitative spatial interpretation. Vorticity magnitude is nonnegative; the two panels do not provide a comparison of peak values.</figcaption></figure>
+    </details>
+</section>
+<footer style="padding: 40px 10%; background: #000; color: #aaa; border-top: 1px solid #333; font-size: .8rem;">ALEXANDER TONG // BU MECHANICAL ENGINEERING // ME 303</footer>
+</body>
+</html>
