@@ -156,15 +156,16 @@ PageBreak(),
 p('The lab needed an adapter to mount a buckling-element research fixture to a vibration shaker. I designed and machined the plate, modified the bolts, and analyzed the assembly. The hardware is installed.'),
 metrics([('40.4% lighter','Adapter geometry: 3.19 to 1.90 kg'),('$71.11','Plate and bolts vs. $1,170 estimate, excluding labor'),('+40.7%','Calculated force-limited acceleration with the same 0.50 kg payload')]),
 Spacer(1,10),
-row([[picture('Pictures/Plummer/Shaker-Plate-On-Shaker.jpg',168,168),Spacer(1,5),p('My machined adapter installed on the shaker.','caption')],[acceleration_chart(),p('The 40.7% improvement applies to the force-limited plateau. Stroke and velocity constrain lower-frequency performance.','caption')]],[180,342],6),
+figure_grid([(picture('Pictures/Plummer/Shaker-Analysis.png',318,150),'SolidWorks plate FEA: 0.173 mm maximum displacement in the design-review case. Model prediction.'),(picture('Pictures/Plummer/Shaker-Plate-On-Shaker.jpg',180,150),'My machined adapter installed on the shaker.')],[330,192],150),
 Spacer(1,5),
 p('My work','h3'),
 work_item('Developed SolidWorks CAD, drawings, and CAM/G-code, then milled the 6061-T6 plate on a <b>Haas VF-2</b>. Checked dimensions with calipers against the +/-0.005 in drawing tolerance.'),
 work_item('Drilled <b>5 mm axial bores in M10 steel bolts</b> to fit the shaker interface after unsuccessful stainless-steel machining attempts. Checked the reduced bolt section and plate under preload and external load.'),
 p('Analysis results and limits','h3'),
 checks([
-('Vibration response','For a conservative 3 kg payload, harmonic FEA predicted 0.44 mm relative deflection against a 1 mm limit at 20.1 Hz and 13 mm peak-to-peak base motion.'),
-('Mass trade','With the same 0.50 kg payload and 0.77 kg shaker armature, calculated force-limited acceleration rises from 22.9 to 32.2 g. This is a separate load case from the 3 kg structural model.'),
+('Plate displacement','Design-review FEA predicted <b>0.173 mm</b> maximum displacement against the selected <b>1.27 mm</b> L/240 limit for the 12 in span. Separate from the later harmonic case.'),
+('Vibration response','Modal FEA predicted a <b>125.9 Hz</b> first natural frequency. At 20.1 Hz with a 3 kg payload and 13 mm peak-to-peak base motion, harmonic FEA predicted <b>0.44 mm</b> relative deflection against a <b>1 mm</b> limit.'),
+('Mass trade','With the same 0.50 kg payload and 0.77 kg shaker armature, calculated force-limited acceleration rises from 22.9 to 32.2 g. The gain applies to the force-limited plateau, not every frequency. Separate from the 3 kg structural case.'),
 ('Bolted joint','Calculated static bolt tensile-yield factor: 1.49. Minimum factor across bearing, thread-shear, and pull-through checks: 2.46. Fatigue and preload scatter were not quantified.')
 ]),
 Spacer(1,8),
@@ -267,6 +268,7 @@ texts=[pg.extract_text() for pg in reader.pages]
 for i,phrase in enumerate(['Mechanical Engineering Portfolio','Vibration-test adapter','Culturon: sampling hardware and deposition','Argo separation and recovery system','Vacuum chamber and reduced-pressure testing','Supersonic downcomer fairing','Line-following payload vehicle']):
     assert phrase in texts[i],(i,phrase)
 assert all('\ufffd' not in t for t in texts)
+assert '0.173 mm' in texts[1] and '125.9 Hz' in texts[1]
 assert '$71.11' in texts[1] and '1.49' in texts[1] and 'reduced retention force' in texts[3]
 assert '77 s' in texts[6] and 'in progress' in texts[5]
 assert '0.011 atm' in texts[4] and 'not built or validated' in texts[2]
