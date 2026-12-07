@@ -18,7 +18,9 @@ A statically exported React and Next.js portfolio for GitHub Pages.
 - `lib/portfolio-content.js` maps that content to clean Next.js routes.
 - `public/Pictures/` contains portfolio images, videos, and the exact-filename guide.
 - `public/Resume/` is the resume folder. The build uses the first PDF found there.
-- `public/Reports/Alexander_Tong_Technical_Portfolio.pdf` is the four-page technical portfolio, linked from the homepage contact section. This copy is tracked in Git and published with the website; replace it when updating the application portfolio.
+- `public/Reports/Alexander_Tong_Technical_Portfolio.pdf` is the seven-page technical portfolio, linked from the homepage contact section. This copy is tracked in Git and published with the website; replace it when updating the application portfolio.
+- `public/Reports/Alexander_Tong_Career_Fair_Handout.pdf` is the one-page recruiter leave-behind.
+- `scripts/build_technical_portfolio.py` rebuilds both portfolio PDFs using Python (ReportLab, Pillow, pypdf) and Node/sharp for the existing public SVG diagrams. Outputs, backups, and previews stay under the local project outside OneDrive.
 - `public/portfolio-*.js` contains the existing launch, carousel, media, and schematic interactions.
 
 ## Adding pictures and videos
@@ -54,7 +56,7 @@ Rotation begins after half the carousel is visible for three seconds, then advan
 Open **PowerShell as Administrator**, paste this entire block, and press Enter:
 
 ```powershell
-Set-Location -LiteralPath "C:\Users\aleto\OneDrive\Documents\Desktop\Gemini_Portfolio"
+Set-Location -LiteralPath "C:\Users\aleto\Projects\Gemini_Portfolio"
 & "C:\Program Files\nodejs\corepack.cmd" yarn dev
 ```
 
@@ -71,13 +73,13 @@ To open PowerShell as Administrator:
 PowerShell normally opens in your user folder, which does not contain this project's `package.json`. Change into the portfolio folder before running any Yarn command:
 
 ```powershell
-cd "C:\Users\aleto\OneDrive\Documents\Desktop\Gemini_Portfolio"
+cd "C:\Users\aleto\Projects\Gemini_Portfolio"
 ```
 
 The prompt should now begin with:
 
 ```text
-PS C:\Users\aleto\OneDrive\Documents\Desktop\Gemini_Portfolio>
+PS C:\Users\aleto\Projects\Gemini_Portfolio>
 ```
 
 Install [Node.js LTS](https://nodejs.org/en/download) first, then close and reopen PowerShell. Confirm that Node and npm are available:
