@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 assert ROOT == Path(r'C:\Users\aleto\Projects\Gemini_Portfolio')
 assert 'onedrive' not in str(ROOT).lower()
 OUT = ROOT / 'output/pdf'
-TMP = ROOT / 'tmp/pdfs/career-fair-2026-12-07'
+TMP = ROOT / 'tmp/pdfs/resume-update-2026-12-10'
 OUT.mkdir(parents=True, exist_ok=True)
 TMP.mkdir(parents=True, exist_ok=True)
 PDF = OUT / 'Alexander_Tong_Technical_Portfolio.pdf'
@@ -147,9 +147,9 @@ overview('Pictures/CO2/Manufactured-Piercer-Card.webp','Rocket recovery system |
 Spacer(1,6),
 p('More projects','h3'),
 p('<b>Vacuum chamber and testing, page 5:</b> Designed a 352 L chamber, door, adapter, and seal. Operated reduced-pressure component trials at a reported 0.011 atm.','small'),
-p('<b>Supersonic fairing, page 6:</b> Led a four-person design trade and completed a Mach 2.81 Fluent baseline, under review. Adjoint optimization is in progress.','small'),
+p('<b>Supersonic fairing, page 6:</b> Led a four-person trade and ran a Mach 2.81 SST baseline yielding 58.2 lbf simulated drag. Thermal modeling, validation, and adjoint workflow development are in progress.','small'),
 p('<b>Line-following vehicle, page 7:</b> Designed, wired, and programmed a payload vehicle. Six recorded runs met the 90-second course limit.','small'),
-p('Culturon diagrams are simplified public illustrations. Proprietary dimensions and results are omitted.','caption'),
+p('Culturon diagrams are simplified public illustrations. Proprietary geometry and additional results are omitted.','caption'),
 PageBreak(),
 *heading('01 / DESIGN, ANALYSIS, AND MANUFACTURING','Vibration-test adapter',
 'Boston University Plummer Laboratory | Mechanical Engineering Intern | June 2026-present'),
@@ -164,7 +164,7 @@ work_item('Drilled <b>5 mm axial bores in M10 steel bolts</b> to fit the shaker 
 p('Analysis results and limits','h3'),
 checks([
 ('Plate displacement','Design-review FEA predicted <b>0.173 mm</b> maximum displacement against the selected <b>1.27 mm</b> L/240 limit for the 12 in span. Separate from the later harmonic case.'),
-('Vibration response','Modal FEA predicted a <b>125.9 Hz</b> first natural frequency. At 20.1 Hz with a 3 kg payload and 13 mm peak-to-peak base motion, harmonic FEA predicted <b>0.44 mm</b> relative deflection against a <b>1 mm</b> limit.'),
+('Vibration response','Modal FEA: <b>125.9 Hz</b> first mode. At 20.1 Hz with a 3 kg payload and 13 mm peak-to-peak base motion, harmonic FEA predicted <b>0.44 mm</b> relative deflection against a <b>1 mm</b> limit. Conservative hand calculation: <b>0.64 mm</b>.'),
 ('Mass trade','With the same 0.50 kg payload and 0.77 kg shaker armature, calculated force-limited acceleration rises from 22.9 to 32.2 g. The gain applies to the force-limited plateau, not every frequency. Separate from the 3 kg structural case.'),
 ('Bolted joint','Calculated static bolt tensile-yield factor: 1.49. Minimum factor across bearing, thread-shear, and pull-through checks: 2.46. Fatigue and preload scatter were not quantified.')
 ]),
@@ -175,16 +175,16 @@ PageBreak(),
 *heading('02 / INDUSTRIAL SAMPLING AND CHARACTERIZATION','Culturon: sampling hardware and deposition',
 'Mechanical Engineering Intern | Sydney, Australia | February-June 2026'),
 p('The scale-up team needed to understand where nanoparticles accumulated in a plasma reactor. I designed sampling hardware, planned and ran the deposition study, and presented contamination-prevention proposals.'),
-metrics([('Adhesive-free','Designed three sheet-metal sampling-rack variants for reactor ports'),('First full map','Company\'s first chamber-wide deposition study across four elevations'),('Design review','Findings and proposals presented to the scale-up team')]),
+metrics([('Adhesive-free','Designed three sheet-metal sampling-rack variants for reactor ports'),('First full map','Company\'s first chamber-wide deposition study across four elevations'),('92.2% reduction','Faraday-cage contamination result verified using ImageJ')]),
 Spacer(1,10),
 figure_grid([(public_diagram('culturon-map-title',204,174),'Sampling plan. Positions and geometry are abstracted.'),(public_diagram('culturon-rack-title',294,174),'Rack function. Dimensions and production geometry are omitted.')],[216,306],174),
 p('My work','h3'),
 work_item('<b>Designed three adhesive-free rack variants</b> and deposition coupons in Onshape for horizontal and vertical sampling through reactor ports. Accounted for bend reliefs, flange dimensions, fabrication tolerances, and assembly clearances. Considered conductivity and wall geometry to limit flow and field disturbance.'),
-work_item('Planned and executed the company\'s first chamber-wide deposition study. Used <b>SEM, optical microscopy, and ImageJ</b> to characterize spatial and polarity-dependent accumulation.'),
+work_item('Planned and executed the company\'s first chamber-wide deposition study. Used <b>SEM, optical microscopy, and ImageJ</b> to validate magnetic polarity-dependent deposition. Verified a <b>92.2% contamination reduction</b> with a Faraday cage using ImageJ.'),
 work_item('Applied particle-inertia and Stokes-number analysis to proposed pump-port geometry changes, and electromagnetic reasoning to an electron-curtain concept.'),
 p('Result and current status','h3'),
 p('<b>Presented the findings and prevention proposals to technical leads and the scale-up team.</b> The observed deposition patterns supported a working hypothesis for particle transport. The proposed prevention hardware was not built or validated during my internship.'),
-p('Proprietary numerical results and design parameters are omitted under NDA.','small'),
+p('Proprietary geometry, process parameters, and additional numerical results are omitted under NDA.','small'),
 p('Public project description and simplified diagrams: '+link('culturon/','alexandertong.space/culturon/'),'small'),
 PageBreak(),
 *heading('03 / RECOVERY MECHANISMS AND INTEGRATION','Argo separation and recovery system',
@@ -195,8 +195,8 @@ Spacer(1,10),
 figure_grid([(picture('Pictures/CO2/Manufactured-Piercer-Card.webp',182,116),'Built CO2 cartridge and piercer. Shared three-person development.'),(picture('Pictures/CO2/Piercer-Cross-Section.webp',316,116),'CAD section. Cartridge at left, piercer housing at right.')],[194,328],116),
 p('My work','h3'),
 work_item('Compared five load methods and selected the <b>823 lbf opening and 1,230 lbf snatch-load estimates</b> for hardware sizing. Planned nosecone separation and drogue deployment near apogee, followed by main release at 2,000 ft above ground.'),
-work_item('<b>Proposed CO2 deployment after integrated black-powder failures.</b> Contributed pressure and thick-wall stress calculations, CAD, machining, and testing.'),
-work_item('Redesigned and machined separate Catclaw cable-cutter bodies. Restraint release succeeded in <b>8 of 8 trials</b> at the selected setting.'),
+work_item('<b>Proposed CO2 deployment after integrated black-powder failures.</b> Contributed CAD, machining, and mass optimization using separate <b>2.01 hoop</b> and <b>6.31 thread-shear</b> checks; vacuum-tested the finalized system.'),
+work_item('Redesigned and machined separate Catclaw cable-cutter bodies. Reduced body mass <b>49.5%</b>; restraint release succeeded in <b>8 of 8 trials</b> at the selected setting.'),
 work_item('Authored sea-level integrated-test procedures and led crew briefings and fire/abort decisions. Inspection and failure assessment were collaborative.'),
 p('Integrated-test results','h3'),
 checks([
@@ -228,16 +228,16 @@ PageBreak(),
 *heading('05 / AERODYNAMIC ANALYSIS','Supersonic downcomer fairing',
 'Boston University Rocket Propulsion Group | Project Lead | August 2026-present'),
 p('The fairing covers an external propellant pipe on Argo. I lead a four-person comparison of designs for supersonic drag, thermal loading, attachment, and manufacturing constraints.'),
-metrics([('Mach 2.0-2.81','Supersonic design range selected from the simulated trajectory'),('3 concepts','Shared analysis of teammate-developed geometries'),('CFD converged','Mach 2.81 Fluent baseline completed, under review')]),
+metrics([('Mach 2.0-2.81','Supersonic design range selected from the simulated trajectory'),('3 concepts','Shared analysis of teammate-developed geometries'),('58.2 lbf','Simulated legacy-fairing drag; validation in progress')]),
 Spacer(1,12),
 photos([('Pictures/Aerocover/Icarus-Built-Cover.webp','Legacy Icarus fairing used as the CFD baseline. This hardware was not designed by me.'),('Pictures/Aerocover/CoDR-Flight-Profile.webp','Simulated flight trajectory used to select analysis conditions. It is not flight-test data.')],[200,322],158),
 p('My contribution','h3'),
 p('I developed first-order drag and thermal screening calculations and led the conceptual design review. I used dynamic pressure as well as Mach number to select comparison conditions, and evaluated attachment and manufacturing options alongside aerodynamic shape.'),
-p('I completed the converged Mach 2.81 legacy-fairing baseline in Ansys Fluent. The result remains under review for the reuse-versus-redesign decision. Adjoint optimization is in progress.'),
+p('I ran a k-omega SST Fluent baseline at Mach 2.81 and 33,000 ft with approximately one million cells, yielding <b>58.2 lbf simulated drag</b>. I am developing a steady-state thermal-resistance model of the fairing, enclosed air, and multilayer hose against its supplier-listed <b>212 F</b> operating limit.'),
 p('Concept development','h3'),
 photos([('Pictures/Aerocover/Quinn-Concept.webp','Quinn Colleran: concept geometry.'),('Pictures/Aerocover/Hannah-Leading-Profile.webp','Hannah Ruan: leading-profile study.'),('Pictures/Aerocover/Aaron-Boattail.webp','Aaron Lin: boattail study.')],[174,174,174],80),
 p('What remains to be shown','h3'),
-p('No drag-reduction result or final candidate ranking has been established. The fairing must be evaluated with the rocket body and fins because interference can change its loads and drag. A converged baseline alone does not validate the model.'),
+p('I am authoring a vehicle-specific Fluent guide for pressure, drag, wall shear, heat transfer, and adjoint optimization, with <b>NACA RM L55G28a validation in progress</b>. No validated drag reduction or final candidate ranking has been established.'),
 p('Analysis basis, concept credits, and design trade: '+link('project_aerocover/','alexandertong.space/project_aerocover/'),'small'),
 PageBreak(),
 *heading('06 / MECHANICAL AND CONTROLS INTEGRATION','Line-following payload vehicle',
@@ -259,7 +259,7 @@ p('CAD, control logic, and recorded tests: '+link('robot/','alexandertong.space/
 ]
 doc=SimpleDocTemplate(str(PDF),pagesize=(612,792),leftMargin=45,rightMargin=45,topMargin=34,bottomMargin=53,
 title='Alexander Tong - Mechanical Engineering Portfolio',author='Alexander Tong',
-subject='Recruiter portfolio revised December 7, 2026')
+subject='Recruiter portfolio revised December 10, 2026')
 handout_story=deepcopy(story[:next(i for i,f in enumerate(story) if isinstance(f,PageBreak))])
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 reader=PdfReader(PDF)
@@ -288,7 +288,7 @@ def handout_footer(c,d):
     c.setStrokeColor(LINE); c.line(45,39,567,39)
     c.setFont('Body',8); c.setFillColor(MUTED)
     c.drawString(45,26,'Alexander Tong | alto335@bu.edu | alexandertong.space')
-    c.drawRightString(567,26,'Dec. 7, 2026')
+    c.drawRightString(567,26,'Dec. 10, 2026')
     c.restoreState()
 handout_doc=SimpleDocTemplate(str(HANDOUT),pagesize=(612,792),leftMargin=45,rightMargin=45,topMargin=34,bottomMargin=53,
 title='Alexander Tong - Career Fair Project Handout',author='Alexander Tong')

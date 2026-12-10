@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import shutil
+import argparse
 
 from pypdf import PdfReader
 from reportlab.lib.colors import HexColor
@@ -11,6 +12,9 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 
 ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--public-only', action='store_true', help='Refresh current public assets without changing the historical application copy.')
+options = parser.parse_args()
 OUT = ROOT / 'output/pdf'
 TEXT = ROOT / 'output/application'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -36,7 +40,7 @@ BLOCKS = [
     ('body', "For the Catclaw restraint release, I removed material from the existing body, reshaped its slot to retain the piston, produced the drawing, and machined the part on a manual mill and lathe. The redesigned body weighed 49.5% less and broke the zip-tie restraint in eight of eight trials at the selected setting."),
     ('heading', 'Testing and iteration'),
     ('body', "I wrote the integrated black-powder test procedure and led the second test, including crew briefings and fire or abort decisions. My co-lead led the first. One of three charges failed in each test; the second also damaged the parachute bag and canopy. Successful standalone trials had not translated into consistent operation in the packed assembly."),
-    ('body', "I proposed a CO2 replacement and contributed pressure and thick-wall calculations (hoop FOS 2.01; thread-shear FOS 6.31), Fusion 360 CAD, drawings, machining, and component testing within a three-person team. I designed the complete 352 L vacuum chamber, including detailed door, adapter, and seal analysis. My co-lead developed the DAQ system and led pressure-data acquisition and analysis. In the integrated trial, the cartridge was fully punctured and discharged, but the nosecone did not separate and its shear pins remained intact. Visible discharge through the wiring port and displaced sealing putty identified a leakage path. We revised the feedthrough with an NPT fitting, a smaller opening, epoxy around redundant wiring, and supplemental vacuum putty. Complete deployment with the revised seal awaits retest."),
+    ('body', "I proposed a CO2 replacement and contributed pressure and thick-wall calculations (hoop FOS 2.01; thread-shear FOS 6.31), Fusion 360 CAD, drawings, machining, and testing within a three-person team. I vacuum-tested the finalized system and designed the complete 352 L vacuum chamber, including detailed door, adapter, and seal analysis. My co-lead developed the DAQ system and led pressure-data acquisition and analysis. In the initial integrated trial, the cartridge discharged but the nosecone did not separate; visible discharge through the wiring port identified a leakage path. We revised the feedthrough with an NPT fitting, a smaller opening, epoxy around redundant wiring, and supplemental vacuum putty. A subsequent integrated retest achieved separation at reduced retention force. Full-retention deployment and flight performance remain unverified."),
     ('heading', 'Why this work'),
     ('body', "I chose recovery for the chance to follow a design from first principles to a physical test. I enjoy tracing why hardware behaves differently from a calculation, then using that evidence to improve the system. The work taught me to coordinate mechanical and electrical interfaces early and document observations separately from assumptions. Stratolaunch's reusable hypersonic flight testing appeals to me for the same connection between demanding design problems, integrated hardware, and measured performance. I would bring hands-on fabrication and test experience, along with a willingness to question and revise my own designs."),
 ]
@@ -60,10 +64,11 @@ for _, text in BLOCKS:
     plain.extend([text, ''])
 text_file = TEXT / 'Alexander_Tong_Stratolaunch_Project_Summary.txt'
 text_file.write_text('\n'.join(plain), encoding='utf-8')
-application = ROOT / 'applications/stratolaunch-2027'
-application.mkdir(parents=True, exist_ok=True)
-shutil.copy2(PDF, application / PDF.name)
-shutil.copy2(text_file, application / 'Project_Summary.txt')
+if not options.public_only:
+    application = ROOT / 'applications/stratolaunch-2027'
+    application.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(PDF, application / PDF.name)
+    shutil.copy2(text_file, application / 'Project_Summary.txt')
 public = ROOT / 'public/Reports/Alexander_Tong_Project_Summary.pdf'
 public.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy2(PDF, public)

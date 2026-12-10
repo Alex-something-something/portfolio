@@ -152,8 +152,8 @@
         <a href="index.html#flight-hardware" class="back-link"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> Flight Hardware</a>
         <h1>Aerodynamic <span>Downcomer Fairing</span></h1>
         <p class="project-meta-line">Project Lead · BURPG · In progress</p>
-        <p class="project-overview">Defined the 63 in × 1.6 in fairing envelope, led three concept studies and the CoDR, and calculated preliminary drag and thermal screening inputs. The Icarus backup-candidate simulation in Ansys CFD is converged and under review.</p>
-        <p class="project-status-line">Icarus Ansys CFD converged and under review</p>
+        <p class="project-overview">Leading a four-person fairing trade supported by first-order aerodynamic and thermal screening. My legacy-fairing SST Fluent baseline at Mach 2.81 and 33,000 ft yielded 58.2 lbf simulated drag; thermal modeling, validation, and the adjoint workflow are in development.</p>
+        <p class="project-status-line">SST baseline complete · NACA validation and optimization workflow in development</p>
     </header>
     <section class="content-section">
         <div class="text-block">
@@ -208,7 +208,7 @@
     <section class="content-section media-below">
         <div class="text-block">
             <h2>Baseline Characterization &amp; CFD</h2>
-            <p>My Mach 2.81 Ansys Fluent solve for the legacy Icarus fairing has converged and is under review. Icarus is the comparison baseline and a backup flight candidate; no final fairing or drag improvement has been established.</p>
+            <p>I ran an Ansys Fluent k–ω SST baseline for the legacy Icarus fairing at Mach 2.81 and 33,000 ft using approximately one million cells; it yielded 58.2 lbf simulated drag. Icarus is the comparison baseline and a backup flight candidate; no final fairing or drag improvement has been established.</p>
             <p>My Icarus review identified protruding fasteners, uneven surface finish, abrupt transitions, and an aft profile worth revisiting. I consulted the previous builder to connect these observations to practical issues in layup, vacuum consolidation, and wiring integration.</p>
             <p>My hand calculations provide a screening baseline, followed by CFD of the actual mounted geometry. The dropdowns retain the inputs, equations, and assumptions so their limits are reviewable.</p>
             <div class="calculation-details">
@@ -258,11 +258,12 @@
                     <p class="calc-source"><a href="https://babel.hathitrust.org/cgi/pt?id=mdp.39015015426904&amp;seq=50" target="_blank" rel="noopener noreferrer">Chin, p. 30, Fig. 3-14: typical boattail drag</a>; screening method from my CoDR.</p>
                 </details>
             </div>
-            <p><strong>Ansys CFD:</strong> The legacy Icarus cover simulation is converged and under review. Icarus serves as the comparison baseline and a backup flight candidate.</p>
+            <p><strong>Ansys Fluent:</strong> The legacy Icarus SST result establishes a 58.2 lbf simulation baseline for the reuse-versus-redesign trade. Validation and mesh-sensitivity work remain in progress; this is not a measured drag or a demonstrated drag reduction.</p>
             <ul>
                 <li><strong>Common comparison:</strong> Bare vehicle, Icarus cover, and new candidates under matching flow conditions and reference-area conventions.</li>
-                <li><strong>Model checks:</strong> Establish the domain, mesh sensitivity, convergence, and force accounting before interpreting differences in drag.</li>
+                <li><strong>Model checks:</strong> Establish the domain, mesh sensitivity, convergence, and force accounting before interpreting differences in drag. I am validating against <a href="https://ntrs.nasa.gov/citations/19930088905" target="_blank" rel="noopener noreferrer">NACA RM L55G28a</a>; a completed validation result has not been established.</li>
                 <li><strong>Independent solver check:</strong> I perform the Ansys work and direct a teammate’s SolidWorks Flow Simulation comparison; I review the two models for consistency.</li>
+                <li><strong>Workflow development:</strong> I am authoring a Fluent guide documenting vehicle-specific conditions and models for full-vehicle pressure, drag, wall shear, heat transfer, and adjoint shape optimization.</li>
                 <li><strong>Planned optimization:</strong> Apply Ansys adjoint optimization after the baseline and candidate models pass mesh, convergence, and force-accounting checks. Carry resulting loads into attachment checks and integrated drag into trajectory comparisons.</li>
             </ul>
         </div>
@@ -270,7 +271,7 @@
     </section>
     <section class="content-section">
         <div class="text-block">
-            <details class="pending-cfd-evidence"><summary>Ansys CFD evidence in progress</summary><p>Icarus baseline domain, mesh, and boundary conditions; pressure/Mach contours, integrated drag, and convergence checks. The Icarus solve has converged; reviewed results will be added here.</p><div class="pending-cfd-grid"><div class="img-placeholder media-slot" data-media="Pictures/Aerocover/Icarus-CFD-Domain-Mesh.png" data-media-type="image" data-fit="contain" data-alt="Icarus Ansys baseline domain and mesh, in progress"><span class="media-filename">Domain, mesh &amp; boundary conditions — in progress</span></div><div class="img-placeholder media-slot" data-media="Pictures/Aerocover/Icarus-CFD-Flow-Results.png" data-media-type="image" data-fit="contain" data-alt="Icarus Ansys baseline flow and drag results, in progress"><span class="media-filename">Flow, integrated drag &amp; convergence — in progress</span></div></div></details><h2 style="margin-top: 28px;">Mounting &amp; Manufacturing Trade</h2>
+            <details class="pending-cfd-evidence"><summary>Ansys CFD evidence in progress</summary><p>Icarus SST baseline: Mach 2.81, 33,000 ft, approximately one million cells, and 58.2 lbf simulated drag. Domain, mesh, boundary conditions, pressure/Mach contours, and convergence evidence will accompany the validation review.</p><div class="pending-cfd-grid"><div class="img-placeholder media-slot" data-media="Pictures/Aerocover/Icarus-CFD-Domain-Mesh.png" data-media-type="image" data-fit="contain" data-alt="Icarus Ansys baseline domain and mesh, in progress"><span class="media-filename">Domain, mesh &amp; boundary conditions — in progress</span></div><div class="img-placeholder media-slot" data-media="Pictures/Aerocover/Icarus-CFD-Flow-Results.png" data-media-type="image" data-fit="contain" data-alt="Icarus Ansys baseline flow and drag results, in progress"><span class="media-filename">Flow, integrated drag &amp; convergence — in progress</span></div></div></details><h2 style="margin-top: 28px;">Mounting &amp; Manufacturing Trade</h2>
             <p>I compared carbon-fiber wet layup on printed positive molds with machined insulation-foam tooling, considering cost, internal fit, release, cure conditions, and repeatable surface finish. I also evaluated mold polarity and vacuum consolidation using lessons from the previous cover.</p>
             <p>For attachments, I investigated recessed fasteners with a flush surface treatment and underside bonded hardware. The trade includes local laminate thickness, access, load paths, and support along the cover; removing a protruding screw is only useful if the attachment remains practical and structurally sound.</p>
             <p>The CoDR established manufacturing options and integration questions. It did not close out the final mold, laminate, or attachment design.</p>
@@ -293,6 +294,13 @@
             <p class="aerocover-source">Source: Aerocover Design Doc; Argo Aerocover CoDR, September 3, 2026; S. S. Chin, <em>Missile Configuration Design</em> (1961); and current baseline-analysis work. Concept authorship is retained above; legacy hardware and reference illustrations are identified in captions.</p>
         </div>
 
+    </section>
+    <section class="content-section" id="thermal-resistance-model">
+        <div class="text-block">
+            <h2>Thermal-Resistance Model for the Oxidizer Hose</h2>
+            <p>I am developing a first-principles steady-state thermal-resistance model through the fairing, enclosed air, and multilayer oxidizer hose. The model will assess flexible-line thermal feasibility against the supplier-listed 212°F operating limit.</p>
+            <p>The 212°F value is an input operating limit, not a predicted hose temperature or a demonstrated thermal margin. The thermal model and its verification remain in development.</p>
+        </div>
     </section>
     <section class="content-section" id="nosecone-investigation">
         <div class="text-block">

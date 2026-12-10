@@ -7,7 +7,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Flowable, KeepTogether
 from reportlab.lib.styles import ParagraphStyle
-import pdfplumber
+from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
@@ -42,6 +42,8 @@ def clean(s):
     # ReportLab's subset glyphs for bullets, typographic punctuation and ±.
     s = s.replace(r'$\pm$', '+/-').replace(r'CO$_2$', 'CO2')
     s = s.replace(r"Lam\'e", 'Lame').replace(r"Lam\'{e}", 'Lame')
+    s = s.replace(r"\'{e}", 'e').replace(r'$\omega$', 'omega')
+    s = s.replace(r'$\sim$', '~').replace(r'$^{\circ}$', ' degrees ')
     s = s.replace(r'\%', '%').replace(r'\$', '$').replace(r'\&', '&').replace('--', '-')
     s = s.translate(str.maketrans({'’': "'", '‘': "'", '“': '"', '”': '"', '–': '-', '—': '-'}))
     return ' '.join(s.split())
@@ -128,12 +130,13 @@ temp = OUTPUT.with_suffix('.candidate.pdf')
 SimpleDocTemplate(str(temp), pagesize=(612,792), leftMargin=36, rightMargin=36,
                   topMargin=36, bottomMargin=36, title='Alexander Tong Resume',
                   author='Alexander Tong').build(story)
-with pdfplumber.open(temp) as doc:
-    result = '\n'.join(p.extract_text(x_tolerance=2) or '' for p in doc.pages)
-    assert len(doc.pages) == 1, f'Unexpected page count: {len(doc.pages)}'
-    assert '\ufffd' not in result, 'Unmapped glyph found in extracted resume text'
-    assert 'set-based design' in result
-    assert '(cid:' not in result
+doc = PdfReader(temp)
+result = '\n'.join(p.extract_text() or '' for p in doc.pages)
+assert len(doc.pages) == 1, f'Unexpected page count: {len(doc.pages)}'
+assert '\ufffd' not in result, 'Unmapped glyph found in extracted resume text'
+assert expected_bullets == len(re.findall(r'\\resumeItem\s*\{', text))
+assert all(label in result for label in ['Plummer', 'Culturon', 'Argo', 'Aerodynamic Downcomer Fairing'])
+assert '(cid:' not in result
 OUTPUT.write_bytes(temp.read_bytes())
 temp.unlink()
 print(f'Verified one page and {expected_bullets} vector round bullets; extracted text has no unmapped glyphs.')

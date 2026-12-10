@@ -17,7 +17,7 @@ A statically exported React and Next.js portfolio for GitHub Pages.
 - `content/` contains the portfolio page content preserved from the original HTML site.
 - `lib/portfolio-content.js` maps that content to clean Next.js routes.
 - `public/Pictures/` contains portfolio images, videos, and the exact-filename guide.
-- `public/Resume/` is the resume folder. The build uses the first PDF found there.
+- `public/Resume/Alex_s_Resume.pdf` is the current public resume, updated from the user-provided Mechanical/Fusion resume on December 10, 2026. Keep only this current PDF in the folder because the build selects the first PDF. `resume-drafts/current-resume.json` records the original filename and SHA-256; the adjacent plain-text file and `Alexander_Tong_Space_Hardware.tex` preserve its content. The public PDF retains the supplied file exactly; the LaTeX is an editable transcription.
 - `public/Reports/Alexander_Tong_Technical_Portfolio.pdf` is the seven-page technical portfolio, linked from the homepage contact section. This copy is tracked in Git and published with the website; replace it when updating the application portfolio.
 - `public/Reports/Alexander_Tong_Career_Fair_Handout.pdf` is the one-page recruiter leave-behind.
 - `scripts/build_technical_portfolio.py` rebuilds both portfolio PDFs using Python (ReportLab, Pillow, pypdf) and Node/sharp for the existing public SVG diagrams. Outputs, backups, and previews stay under the local project outside OneDrive.
