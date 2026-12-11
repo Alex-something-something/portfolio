@@ -162,12 +162,6 @@
     "type": "image"
   },
   {
-    "path": "Pictures/Plummer/Shaker-Analysis.png",
-    "page": "plummer.html",
-    "location": "Plate FEA displacement result from design review",
-    "type": "image"
-  },
-  {
     "path": "Pictures/Plummer/Ising-Model-FEA.png",
     "page": "plummer.html",
     "location": "Ising-model FEA displacement result from design review",

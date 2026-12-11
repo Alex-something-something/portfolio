@@ -11,7 +11,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.graphics.shapes import Drawing, Rect, String, Line
+from reportlab.graphics.shapes import Drawing, Rect, String, Line, Path as GraphicsPath, Image as GraphicsImage
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +94,25 @@ def figure_grid(figures,widths,height):
         ('BOTTOMPADDING',(0,0),(-1,-1),0)]))
     return t
 
+def adapter_fea_figure(height):
+    path = ROOT / 'public/Pictures/Plummer/Shaker-Analysis.png'
+    with PILImage.open(path) as image:
+        image_width, image_height = image.size
+    # Show the model without the old maximum-displacement callout and scale.
+    crop_left, crop_right = 188, 1050
+    scale = height / image_height
+    width = (crop_right - crop_left) * scale
+    figure = Drawing(width, height, hAlign='CENTER')
+    clip = GraphicsPath(isClipPath=True, strokeColor=None, fillColor=None)
+    clip.moveTo(0, 0)
+    clip.lineTo(width, 0)
+    clip.lineTo(width, height)
+    clip.lineTo(0, height)
+    clip.closePath()
+    figure.add(clip)
+    figure.add(GraphicsImage(-crop_left * scale, 0, image_width * scale, height, str(path)))
+    return figure
+
 def course_chart():
     d=Drawing(522,126)
     d.add(String(0,112,'Measured course completion times',fontName='Bold',fontSize=10,fillColor=INK))
@@ -156,20 +175,20 @@ PageBreak(),
 p('The lab needed an adapter to mount a buckling-element research fixture to a vibration shaker. I designed and machined the plate, modified the bolts, and analyzed the assembly. The hardware is installed.'),
 metrics([('40.4% lighter','Adapter geometry: 3.19 to 1.90 kg'),('93.9% lower cost','Plate and bolts: $71.11 vs. $1,170 outsourcing estimate, excluding labor'),('+40.7%','Calculated force-limited acceleration with the same 0.50 kg payload')]),
 Spacer(1,10),
-figure_grid([(picture('Pictures/Plummer/Shaker-Analysis.png',318,145),'SolidWorks plate FEA: 0.173 mm maximum displacement in the design-review case. Model prediction.'),(picture('Pictures/Plummer/Shaker-Plate-On-Shaker.jpg',180,145),'My machined adapter installed on the shaker.')],[330,192],145),
+figure_grid([(adapter_fea_figure(145),'SolidWorks FEA model of the shaker adapter, cropped to show plate geometry.'),(picture('Pictures/Plummer/Shaker-Plate-On-Shaker.jpg',180,145),'My machined adapter installed on the shaker.')],[330,192],145),
 Spacer(1,5),
 p('My work','h3'),
 work_item('Applied <b>DFM, descoping, and in-house machining</b>. Created CAD, drawings, and G-code, milled on a <b>Haas VF-2</b>, and checked the +/-0.005 in drawing tolerance with calipers.'),
 work_item('Drilled <b>5 mm axial bores in M10 steel bolts</b> to fit the shaker interface after unsuccessful stainless-steel machining attempts. Checked the reduced bolt section and plate under preload and external load.'),
 p('Analysis results and limits','h3'),
 checks([
-('Plate displacement','Design-review FEA predicted <b>0.173 mm</b> maximum displacement against the selected <b>1.27 mm</b> L/240 limit for the 12 in span. Separate from the later harmonic case.'),
-('Vibration response','Modal FEA: <b>125.9 Hz</b> first mode. At 20.1 Hz with a 3 kg payload and 13 mm peak-to-peak base motion, harmonic FEA predicted <b>0.44 mm</b> relative deflection against a <b>1 mm</b> limit. Conservative hand calculation: <b>0.64 mm</b>.'),
-('Mass trade','With the same 0.50 kg payload and 0.77 kg shaker armature, calculated force-limited acceleration rises from 22.9 to 32.2 g. The gain applies to the force-limited plateau, not every frequency. Separate from the 3 kg structural case.'),
+('Plate criterion','Selected a <b>1.27 mm</b> L/240 displacement limit for the 12 in plate span.'),
+('Vibration response','Modal FEA: <b>125.9 Hz</b> first mode. At 20.1 Hz with a 3 kg payload and 13 mm peak-to-peak prescribed base motion, harmonic FEA predicted <b>0.44 mm</b> relative deflection against the <b>1.27 mm</b> displacement limit. Conservative hand calculation: <b>0.64 mm</b>.'),
+('Mass trade','With the same 0.50 kg payload and 0.77 kg shaker armature, calculated force-limited acceleration rises from 22.9 to 32.2 times standard gravity. The gain applies to the force-limited plateau. The 3 kg structural case uses a separate load.'),
 ('Bolted joint','Calculated static bolt tensile-yield factor: 1.49. Minimum factor across bearing, thread-shear, and pull-through checks: 2.46. Fatigue and preload scatter were not quantified.')
 ]),
 Spacer(1,8),
-p('These are model predictions. A measured structural correlation has not been established. Drawings, analysis, and machining evidence: '+link('plummer/','alexandertong.space/plummer/'),'small'),
+p('The harmonic model prescribed motion above the GW-V100\'s 12.7 mm rated travel. The structural predictions await measured correlation. Drawings and analysis: '+link('plummer/','alexandertong.space/plummer/'),'small'),
 PageBreak(),
 
 *heading('02 / INDUSTRIAL SAMPLING AND CHARACTERIZATION','Culturon: sampling hardware and deposition',
@@ -259,7 +278,7 @@ p('CAD, control logic, and recorded tests: '+link('robot/','alexandertong.space/
 ]
 doc=SimpleDocTemplate(str(PDF),pagesize=(612,792),leftMargin=45,rightMargin=45,topMargin=34,bottomMargin=53,
 title='Alexander Tong - Mechanical Engineering Portfolio',author='Alexander Tong',
-subject='Recruiter portfolio revised December 10, 2026')
+subject='Recruiter portfolio revised December 11, 2026')
 handout_story=deepcopy(story[:next(i for i,f in enumerate(story) if isinstance(f,PageBreak))])
 doc.build(story,onFirstPage=footer,onLaterPages=footer)
 reader=PdfReader(PDF)
@@ -268,7 +287,8 @@ texts=[pg.extract_text() for pg in reader.pages]
 for i,phrase in enumerate(['Mechanical Engineering Portfolio','Vibration-test adapter','Culturon: sampling hardware and deposition','Argo separation and recovery system','Vacuum chamber and reduced-pressure testing','Supersonic downcomer fairing','Line-following payload vehicle']):
     assert phrase in texts[i],(i,phrase)
 assert all('\ufffd' not in t for t in texts)
-assert '0.173 mm' in texts[1] and '125.9 Hz' in texts[1]
+assert 'FEA model of the shaker adapter' in texts[1]
+assert '0.44 mm' in texts[1] and '125.9 Hz' in texts[1]
 assert '$71.11' in texts[1] and '1.49' in texts[1] and 'reduced retention force' in texts[3]
 assert '77 s' in texts[6] and 'in progress' in texts[5]
 assert '0.011 atm' in texts[4] and 'not built or validated' in texts[2]

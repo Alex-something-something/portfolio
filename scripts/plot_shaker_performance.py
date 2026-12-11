@@ -61,8 +61,9 @@ def build():
         line.set_clip_path(Rectangle((145, header + 62), 991 - 145, 537 - 62, transform=ax.transData))
         plateau = FORCE_N / (mass + PAYLOAD_KG + ARMATURE_KG) / G
         y_plateau = header + 537 - (537 - 62) * (math.log10(plateau) + 1) / 4
-        ax.text(858, y_plateau, f'{plateau:.1f} g', fontsize=10.5, weight='bold', color=color, va='center',
-                bbox={'facecolor': 'white', 'edgecolor': 'none', 'alpha': .88, 'pad': 1.2}, zorder=4)
+        ax.text(980, y_plateau - 2, f'{plateau:.1f} × standard gravity', fontsize=10, weight='bold', color=color,
+                ha='right', va='bottom',
+                bbox={'facecolor': 'white', 'edgecolor': 'none', 'alpha': .88, 'pad': 0.6}, zorder=4)
     output = ROOT / 'public/Pictures/Plummer/Shaker-Acceleration-Envelope.webp'
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.canvas.draw()
