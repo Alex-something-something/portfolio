@@ -63,7 +63,7 @@ To change a slot later, edit its `data-media` path and `data-alt` description in
 
 | Exact filename | Used on | Image/video |
 | --- | --- | --- |
-| See [ME360/README.md](ME360/README.md) | index.html, me360.html | Completed linear-stage/CNC exercise and 2.5 DOF fishing game |
+| See [ME360/README.md](ME360/README.md) | index.html, me360.html | Completed beam-balance cart, linear-stage/CNC exercise, and 2.5 DOF fishing game |
 
 ### Pictures/Manufacturing
 
@@ -165,7 +165,7 @@ To change a slot later, edit its `data-media` path and `data-alt` description in
 
 ## Pages using code-drawn visuals
 
-Culturon includes a published reference schematic plus NDA-safe code-drawn elevation and rack diagrams; Plummer includes sanitized code-drawn diagrams. APPT and COSSMo currently have text-only layouts. ME 360 has a homepage image slot; its detail page remains a course placeholder.
+Culturon includes a published reference schematic plus NDA-safe code-drawn elevation and rack diagrams; Plummer includes sanitized code-drawn diagrams. APPT and COSSMo currently have text-only layouts. ME 360 includes completed project photos, cart test videos, individual SolidWorks playback, and downloadable controller/CAD artifacts.
 
 ## Accessibility
 

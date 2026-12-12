@@ -60,9 +60,9 @@
     "type": "image"
   },
   {
-    "path": "Pictures/ME360/Project.jpg",
+    "path": "Pictures/ME360/Beam-Cart-Card.jpg",
     "page": "index.html",
-    "location": "Course Project Photo",
+    "location": "Custom cart wheel design and assembled drivetrain",
     "type": "image"
   },
   {
@@ -579,6 +579,216 @@
     "path": "Pictures/Aerocover/NACA-Nose-Shape-Comparison.webp",
     "page": "project_aerocover.html",
     "location": "NACA Report 1386 Fig. 16, extracted from CoDR; reference for related nosecone study",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Balance-Cart.jpg",
+    "page": "me360.html",
+    "location": "Completed beam-balance cart with upright beam",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-Electronics.jpg",
+    "page": "me360.html",
+    "location": "Cart encoder motor and controller electronics",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-Wheels.jpg",
+    "page": "me360.html",
+    "location": "Custom spoked wheel design",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-Chassis.jpg",
+    "page": "me360.html",
+    "location": "Rolling chassis before beam installation",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-Drivetrain.jpg",
+    "page": "me360.html",
+    "location": "Wheel, axle, and under-chassis hardware",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-5ft.mp4",
+    "page": "me360.html",
+    "location": "Shorter outward and return cart demonstration",
+    "type": "video"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-10ft.mp4",
+    "page": "me360.html",
+    "location": "Longer outward and return cart demonstration",
+    "type": "video"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-Acceleration-Test.png",
+    "page": "me360.html",
+    "location": "Initial linear-motor acceleration check, approximately 30 in/s^2",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-SolidWorks.mp4",
+    "page": "me360.html",
+    "location": "Individual wheeled-cart SolidWorks outward-and-return motion playback",
+    "type": "video"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-SolidWorks-Poster.jpg",
+    "page": "me360.html",
+    "location": "Individual motion study video poster",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-SolidWorks.gif",
+    "page": "me360.html",
+    "location": "Downloadable looping individual motion demonstration",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-Full-Cycle-Reactions.png",
+    "page": "me360.html",
+    "location": "Reconstructed full-cycle front/rear support reactions",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-Full-Cycle-Motion.png",
+    "page": "me360.html",
+    "location": "Reconstructed full-cycle ten-foot motion reference",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/ContainerCadARod.webp",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/ContainerCadAssemblyFront.webp",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/ContainerCadAssemblyIso.webp",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/ContainerCadBRod.webp",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/ContainerCadContainer.webp",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/ContainerCadDoor.webp",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/ContainerMathIllustrationsSketch.webp",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/ContainerMathIllustrationsVariables.webp",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarCadAssemblyFront.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarCadAssemblyIso.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarCadBearing.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarCadCrank.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarCadExtension.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarCadRocker.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarPower600rpm.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarReactions.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarTorque.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarTracePath.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/FourbarVelocity.webp",
+    "page": "me360.html",
+    "location": "Shared four-bar motion exercise",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Beam-Cart-Layout-Sketches.png",
+    "page": "me360.html",
+    "location": "Cart layout sketch",
+    "type": "image"
+  },
+  {
+    "path": "Pictures/ME360/Container-Door-Motion.mp4",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
+    "type": "video"
+  },
+  {
+    "path": "Pictures/ME360/Container-Door-Poster.jpg",
+    "page": "me360.html",
+    "location": "Shared container-door exercise",
     "type": "image"
   }
 ]

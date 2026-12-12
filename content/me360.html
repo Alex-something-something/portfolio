@@ -109,17 +109,297 @@
         .ui-arrow { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; vertical-align: -.12em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
         .back-link { gap: 8px; }
     </style>
+    <style>
+        .me360 .cart-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 24px 0 10px; }
+        .me360 .cart-results div { padding: 18px 20px; border: 1px solid #3a3a3a; border-radius: 6px; background: #151515; }
+        .me360 .cart-results dt { color: #bbb; font-size: .85rem; }
+        .me360 .cart-results dd { margin: 6px 0 0; color: #fff; font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+        .me360 .cart-note { color: #aaa; font-size: .85rem; }
+        .me360 .cart-role { border-left: 3px solid #E63946; padding-left: 16px; margin-top: 20px; }
+        .me360 .cart-assembly .media-slot > img { height: auto; max-height: 560px; object-fit: contain; }
+        .me360 .cart-download { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; margin-top: 22px; border: 1px solid #E63946; border-radius: 4px; color: #fff; text-decoration: none; }
+        .me360 .cart-download:hover { background: #251316; }
+        .me360 .cart-design-grid, .me360 .cart-video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; width: 100%; }
+        .me360 .cart-design-grid article { min-width: 0; }
+        .me360 .cart-design-grid h3 { margin-bottom: 12px; color: #eee; font-size: 1.15rem; }
+        .me360 .cart-design-grid p { color: #ccc; margin-bottom: 20px; }
+        .me360 .cart-design-grid figure, .me360 .cart-video-grid figure { margin: 0; min-width: 0; }
+        .me360 .cart-design-grid .media-slot > img { height: 340px; object-fit: contain; }
+        .me360 .cart-design-grid .caption, .me360 .cart-video-grid .caption { text-align: left; margin: 12px 0 0; }
+        .me360 .cart-video-grid .media-slot { aspect-ratio: 16 / 9; }
+        .me360 .cart-video-grid .media-slot > video { width: 100%; height: 100%; object-fit: contain; }
+        @media (max-width: 700px) {
+            .me360 .cart-design-grid, .me360 .cart-video-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+            .me360 .cart-design-grid .media-slot > img { height: 300px; }
+            .me360 .cart-assembly .media-slot > img { max-height: 480px; }
+            .me360 .cart-results div { padding: 16px; }
+        }
+    </style>
+    <style>
+        .me360 .cart-analysis pre { margin: 16px 0; padding: 18px; background: #151515; border: 1px solid #333; border-radius: 4px; color: #ddd; font-size: .85rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .me360 .cart-analysis h3 { margin: 24px 0 12px; color: #eee; font-size: 1.1rem; }
+        .me360 .cart-analysis details { margin-top: 20px; }
+        .me360 .cart-comparison { width: 100%; border-collapse: collapse; margin: 22px 0 14px; font-size: .9rem; }
+        .me360 .cart-comparison th, .me360 .cart-comparison td { padding: 12px; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+        .me360 .cart-comparison th { color: #ddd; font-size: .8rem; }
+        .me360 .cart-comparison td { color: #eee; }
+        .me360 .cart-pending { border: 1px dashed #555; border-radius: 4px; padding: 18px; margin-top: 20px; background: #121212; }
+        .me360 .cart-pending p { color: #bbb; }
+        .me360 .cart-pending strong { color: #eee; }
+        .me360 #cart-simulation .cart-video-grid .media-slot { aspect-ratio: 96 / 35; }
+        .me360 .cart-reconstruction { width: 100%; display: grid; gap: 28px; }
+        .me360 .cart-reconstruction figure { margin: 0; min-width: 0; }
+        .me360 .cart-reconstruction .media-slot > img { width: 100%; height: auto; object-fit: contain; }
+        .me360 .cart-reconstruction .caption { margin: 12px 0 0; text-align: left; }
+
+        .me360 .cart-initial-study .media-slot { max-width: 540px; }
+        .me360 .cart-initial-study .media-slot > img { height: auto; max-height: 320px; }
+        @media (max-width: 650px) {
+            .me360 .cart-comparison { font-size: .78rem; }
+            .me360 .cart-comparison th, .me360 .cart-comparison td { padding: 10px 6px; }
+            .me360 .cart-analysis pre { padding: 14px; font-size: .78rem; }
+        }
+    </style>
+    <style>
+        .me360 .mechanism-study .text-block > p { max-width: 760px; }
+        .me360 .mechanism-study .cart-design-grid .media-slot > video { width: 100%; height: 340px; object-fit: contain; }
+        .me360 #cart-sketches .cart-reconstruction { max-width: 1000px; }
+    </style>
 </head>
 <body>
     <nav><div class="logo"><a href="index.html" style="color: inherit; text-decoration: none;">ALEXANDER TONG <span>// MECHE</span></a></div></nav>
     <header class="project-header">
         <a href="index.html#projects" class="back-link"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> Additional Projects</a>
         <h1>ME 360 <span>Electromechanical Design</span></h1>
-        <p class="project-meta-line">Boston University · Fall 2026 · Five-person team</p>
-        <p class="project-overview">Completed work to date: a basic linear stage and CNC drawing exercise, followed by a 2.5 DOF fishing game.</p>
-        <div class="project-links"><a href="#cnc">Linear stage &amp; CNC drawing</a><a href="#fishing-game">2.5 DOF fishing game</a></div>
+        <p class="project-meta-line">Boston University · Fall 2026 · Team course projects</p>
+        <p class="project-overview">Five course projects and exercises spanning mechanism design, CAD motion analysis, electronics, and control: a beam-balance cart, a container-door linkage, a four-bar mechanism, CNC drawing, and a 2.5 DOF fishing game.</p>
+        <div class="project-links"><a href="#beam-balance-cart">Beam-balance cart</a><a href="#cart-analysis">Stability &amp; motion planning</a><a href="#cart-testing">Cart demonstrations</a><a href="#container-door">Container-door linkage</a><a href="#four-bar">Four-bar mechanism</a><a href="#cnc">Linear stage &amp; CNC drawing</a><a href="#fishing-game">2.5 DOF fishing game</a></div>
     </header>
-    <div class="project-hero-media"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FullAssemblyReal.jpg" data-media-type="image" data-fit="contain" data-alt="Completed fishing game: gantry, rotating fish platform, collection cup, joystick, and electronics enclosure."><span class="media-filename">Pictures/ME360/FullAssemblyReal.jpg</span></div><figcaption class="caption">Completed fishing game: gantry, rotating fish platform, collection cup, joystick, and electronics enclosure.</figcaption></figure></div>
+    <section class="content-section" id="beam-balance-cart">
+        <div class="text-block">
+            <h2>Beam-Balance Cart</h2>
+            <p>Our cart travels a specified distance, stops, and returns while carrying an upright beam. The challenge was to complete the motion quickly without acceleration or reversal tipping the beam.</p>
+            <p class="cart-role"><strong>My contributions:</strong> I wrote all of the cart controller code and designed the wheels.</p>
+            <dl class="cart-results" aria-label="Confirmed final cart test times including bar settling">
+                <div><dt>5 ft distance setting</dt><dd>15 seconds</dd></div>
+                <div><dt>10 ft distance setting</dt><dd>18 seconds</dd></div>
+            </dl>
+            <p class="cart-note">Confirmed final test times, including outward travel, return, and the bar coming fully to rest.</p>
+            <a class="cart-download" href="Reports/ME360-Beam-Balance-Cart.ino" download>Download final Arduino code (.ino)</a>
+        </div>
+        <div class="image-block cart-assembly"><figure class="media-slide "><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Balance-Cart.jpg" data-media-type="image" data-fit="contain" data-alt="Completed cart with upright beam and the spoked wheels I designed."><span class="media-filename">Pictures/ME360/Beam-Balance-Cart.jpg</span></div><figcaption class="caption">Completed cart with upright beam and the spoked wheels I designed.</figcaption></figure></div>
+    </section>
+    <section class="content-section media-below" id="cart-engineering">
+        <div class="text-block">
+            <h2>Controller &amp; Wheel Design</h2>
+            <p>The wheel design and controller connect the mechanical build to the motion task: wheel rotation provides the distance estimate, while the motor command must move the cart without upsetting the beam.</p>
+        </div>
+        <div class="cart-design-grid">
+            <article>
+                <h3>Encoder-based motion control</h3>
+                <p>I programmed the Arduino Uno to generate a jerk-limited position and velocity reference. Encoder feedback feeds a PI speed loop, with bounded position correction applied throughout the move. Separate outward and return acceleration settings, gradual breakaway, and limits on PWM changes soften starts and reversals.</p>
+                <figure class="media-slide "><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-Electronics.jpg" data-media-type="image" data-fit="contain" data-alt="Underside electronics: Arduino, motor driver, encoder motor, and drivetrain wiring."><span class="media-filename">Pictures/ME360/Beam-Cart-Electronics.jpg</span></div><figcaption class="caption">Underside electronics: Arduino, motor driver, encoder motor, and drivetrain wiring.</figcaption></figure>
+            </article>
+            <article>
+                <h3>Custom spoked wheels</h3>
+                <p>I designed the cart&#8217;s spoked wheels. The completed assembly pairs the wheels with yellow tread on a compact chassis. Wheel-to-floor travel and encoder scaling were part of the distance calibration during testing.</p>
+                <figure class="media-slide "><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-Wheels.jpg" data-media-type="image" data-fit="contain" data-alt="Side view of my spoked wheel design and the assembled drivetrain."><span class="media-filename">Pictures/ME360/Beam-Cart-Wheels.jpg</span></div><figcaption class="caption">Side view of my spoked wheel design and the assembled drivetrain.</figcaption></figure>
+            </article>
+        </div>
+        <details><summary>Cart hardware: additional assembly views</summary><div class="extra-photos">
+            <figure class="media-slide "><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-Chassis.jpg" data-media-type="image" data-fit="contain" data-alt="Rolling chassis before adding the upright beam."><span class="media-filename">Pictures/ME360/Beam-Cart-Chassis.jpg</span></div><figcaption class="caption">Rolling chassis before adding the upright beam.</figcaption></figure>
+            <figure class="media-slide "><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-Drivetrain.jpg" data-media-type="image" data-fit="contain" data-alt="Low side view showing the wheel, axle, and under-chassis hardware."><span class="media-filename">Pictures/ME360/Beam-Cart-Drivetrain.jpg</span></div><figcaption class="caption">Low side view showing the wheel, axle, and under-chassis hardware.</figcaption></figure>
+        </div></details>
+    </section>
+    <section class="content-section media-below" id="cart-sketches">
+        <div class="text-block"><h2>Cart Layout Sketch</h2><p>A simple layout diagram showing the upright bar, four-wheel base, under-deck motor, and spoked wheel concept.</p></div>
+        <div class="cart-reconstruction"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-Layout-Sketches.png" data-media-type="image" data-fit="contain" data-alt="Cart layout: top and side views, with a wheel sketch. Not to scale."><span class="media-filename">Pictures/ME360/Beam-Cart-Layout-Sketches.png</span></div><figcaption class="caption">Cart layout: top and side views, with a wheel sketch. Not to scale.</figcaption></figure></div>
+    </section>
+    <section class="content-section media-below cart-analysis" id="cart-analysis">
+        <div class="text-block">
+            <h2>Stability &amp; Motion Planning</h2>
+            <p>For the assignment&#8217;s 12 in upright bar, I modeled a centered mass on a 1 in footprint. A moment balance gives an ideal tipping threshold of <strong>32.19 in/s^2</strong> (0.8175 m/s^2). This is the onset of tipping under the no-sliding assumption, so it is a limiting value rather than a practical operating margin.</p>
+            <p>At that acceleration limit, the ideal 10 ft outward-and-return cycle has a triangular velocity profile, a peak speed of <strong>62.15 in/s</strong>, and a lower-bound time of <strong>7.72 seconds</strong>. Reaching that peak at 240 wheel rpm requires a nominal wheel diameter of <strong>4.95 in</strong>, assuming 1:1 motor-to-wheel rotation and no slip.</p>
+            <details><summary>Calculation: tipping, velocity profile, and wheel sizing</summary>
+                <h3>Geometry and moment balance</h3>
+                <p>The cross section follows the assignment&#8217;s linked <a href="https://8020.net/1010.html" target="_blank" rel="noopener noreferrer">80/20 1010 profile: 1 in x 1 in</a>. The model assumes a uniform upright bar, a level platform, centered mass, and enough friction to prevent sliding.</p>
+                <pre>H = 12 in                 bar height
+b = 1 in                  footprint along travel
+h = H / 2 = 6 in          center-of-mass height
+g = 9.81 m/s^2 = 386.22 in/s^2
+
+Overturning moment = m * a_tip * h
+Restoring moment = m * g * b / 2
+
+m * a_tip * h = m * g * b / 2
+a_tip = g * b / (2 * h) = g * b / H
+a_tip = 386.22 * 1 / 12 = 32.19 in/s^2
+
+No-sliding condition: a &lt;= mu_s * g
+Friction needed to reach tipping first:
+mu_s &gt;= b / H = 1 / 12 = 0.0833</pre>
+                <h3>Vertical support reactions</h3>
+                <pre>W = m * g
+N_light = W / 2 - m * abs(a) * h / b
+N_heavy = W / 2 + m * abs(a) * h / b
+N_light + N_heavy = W
+
+At a = 30 in/s^2:
+N_light / W = 0.5 - 30 * 6 / 386.22 = 0.0339
+N_heavy / W = 0.9661
+
+At abs(a) = a_tip, the light support reaches zero.
+A negative required support force would mean loss of
+support in the physical bar. This check requires mates
+that do not add an artificial restraining moment.</pre>
+                <h3>Ideal minimum-time profile: 10 ft out and back</h3>
+                <p>This is an analytical lower bound with instantaneous acceleration changes, sufficient motor torque, and no added settling time. A stable physical run needs margin below the tipping limit.</p>
+                <pre>L = 120 in                one-way distance
+a = a_tip = 32.19 in/s^2
+q = sqrt(L / a) = 1.9309 s
+v_peak = sqrt(a * L) = 62.15 in/s
+T_round = 4 * q = 7.72 s
+
+Signed linear velocity v(t), with t in seconds:
+0 to q:       v = a * t
+q to 2*q:     v = a * (2*q - t)
+2*q to 3*q:   v = -a * (t - 2*q)
+3*q to 4*q:   v = -a * (4*q - t)
+After 4*q:    v = 0
+
+The cart is at L and stopped at t = 2*q.
+The cart is back at zero and stopped at t = 4*q.
+
+n_peak = 240 rpm
+wheel_rps = n_peak / 60 = 4 rev/s
+d = v_peak / (pi * wheel_rps) = 4.9455 in
+r = d / 2 = 2.4727 in
+
+With 1:1 rotation, motor command in rpm:
+n(t) = 60 * v(t) / (pi * d)
+The peaks are +240 rpm and -240 rpm.
+
+For an actual motor-to-wheel speed ratio R:
+R = motor rpm / wheel rpm
+d_required = 60 * R * v_peak / (pi * n_motor_max)
+The true loaded speed and R must be known to size
+against the physical motor instead of the 240 rpm assumption.</pre>
+            </details>
+            <h3>Physical wheel size and motor-speed assumption</h3>
+            <p>The measured wheel diameter, including its tread, was <strong>4.94 in</strong> (radius <strong>2.47 in</strong>). This closely matches the 4.9455 in diameter from the individual 240 rpm sizing calculation. At 4.94 in diameter, the 30 in/s^2, 10 ft reference peaks at about <strong>232 wheel rpm</strong>; reaching the theoretical tipping-limit profile would require about 240.3 wheel rpm.</p>
+            <p class="cart-note">The motor&#8217;s actual maximum output speed was not measured. The 240 rpm value is the assignment assumption and controller speed cap, so the physical wheel size is a nominal design choice rather than an experimentally established optimum.</p>
+            <details><summary>Physical wheel calculation and transmission ratio</summary>
+                <pre>Measured physical diameter d = 4.94 in
+Physical radius r = d / 2 = 2.47 in
+Wheel circumference = pi * d = 15.5195 in/rev
+
+30 in/s^2 reference over 120 in:
+v_peak = sqrt(30 * 120) = 60 in/s
+wheel_rpm_peak = 60 * v_peak / (pi * d) = 231.97 rpm
+
+At the theoretical acceleration limit:
+v_peak = 62.1466 in/s
+wheel_rpm_peak = 240.27 rpm
+
+R = motor output rpm / wheel rpm
+motor_rpm_required = R * wheel_rpm_peak
+r_required = 30 * R * v_peak / (pi * n_motor_max)
+
+Actual maximum motor output rpm was not measured.
+A measured speed and known belt ratio R are needed
+before claiming an optimal physical wheel radius.
+
+The archived controller uses a 4.75 in diameter parameter.
+That calibration parameter is distinct from the measured
+4.94 in physical diameter; the original code is preserved.</pre>
+            </details>
+            <h3>Why the physical cycle takes longer</h3>
+            <p>The final controller deliberately uses a smoother reference and a gentler return. Calculating the reference duration directly from the archived sketch gives about <strong>14.64 s at 5 ft</strong> and <strong>18.08 s at 10 ft</strong>, consistent in scale with the confirmed 15 s and 18 s runs.</p>
+            <table class="cart-comparison">
+                <caption class="cart-note">Outward-and-return times, in seconds</caption>
+                <thead><tr><th scope="col">One-way distance</th><th scope="col">Ideal analytical bound</th><th scope="col">Final code reference</th><th scope="col">Confirmed test, including settling</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">5 ft</th><td>5.46 s</td><td>14.64 s</td><td>15 s</td></tr>
+                    <tr><th scope="row">10 ft</th><td>7.72 s</td><td>18.08 s</td><td>18 s</td></tr>
+                </tbody>
+            </table>
+            <p class="cart-note">The bounds and code-reference durations are calculations. Reference durations exclude the launch delay and settling; the confirmed physical times include the bar becoming fully still. Physical times are rounded and were confirmed by the team rather than independently stopwatch-timed from the clips.</p>
+            <details><summary>Final-code parameters and reference-duration calculation</summary>
+                <pre>Parameters in the archived final sketch:
+Wheel-diameter parameter = 4.75 in
+Speed cap = 240 rpm
+Outward acceleration parameter = 30 in/s^2
+Return acceleration parameter = 8 in/s^2
+Jerk parameter J = 12 in/s^3
+
+For each leg with distance L and acceleration parameter a:
+v_cap = (240 / 60) * pi * 4.75
+v_peak = min(v_cap, sqrt(a * L))
+t_accel = v_peak / a
+t_cruise = max(0, (L - v_peak^2 / a) / v_peak)
+T_base = 2 * t_accel + t_cruise
+T_window = max(2 * a / J, 0.02)
+T_leg_reference = T_base + T_window
+
+5 ft:  7.8284 + 6.8106 = 14.6390 s
+10 ft: 9.0001 + 9.0793 = 18.0794 s
+
+These values describe the software reference. They do
+not establish actual acceleration, loaded motor speed,
+wheel rolling diameter, endpoint accuracy, or settling time.</pre>
+            </details>
+        </div>
+    </section>
+    <section class="content-section media-below" id="cart-simulation">
+        <div class="text-block">
+            <h2>Individual CAD &amp; Motion Study</h2>
+            <p>My individual SolidWorks assembly includes the wheeled cart, upright bar, and floor. The saved Motion Analysis study uses gravity and a rotary wheel motor with a time-varying velocity profile. The exported playback shows the outward move, turnaround, and return.</p>
+            <p>The full-cycle reconstruction below uses the 30 in/s^2 reference: the cart reaches 10 ft at 4 s, returns at 8 s, and rests through 9 s. The lighter edge carries about <strong>3.4% of the bar&#8217;s weight</strong> during acceleration. Both edge reactions remain positive in this idealized model.</p>
+            <h3>Individual motion time and physical comparison</h3>
+            <p><strong>Individual modeled cycle: approximately 8 seconds out and back.</strong> The saved playback returns to its starting position at about 8 s and holds through the 9 s study interval. The accompanying 10 ft reference calculation is exactly 8.00 s at 30 in/s^2; the theoretical limiting profile is 7.72 s.</p>
+            <p>The confirmed <strong>18-second physical 10 ft test</strong> takes about 2.25 times the 8-second model reference. The final controller uses a jerk-limited command and an 8 in/s^2 return acceleration instead of 30 in/s^2 in both directions. Its calculated 18.08-second reference explains most of that difference; the physical test also includes bar settling. Rounded test times do not support a precise measurement of the settling interval.</p>
+            <p class="cart-note">The 8-second figure describes the prescribed motion and reconstructed reference, rather than an independently verified minimum stable solver result.</p>
+            <div class="project-links"><a class="cart-download" href="Reports/ME360-Individual-CAD-Motion-Study.zip" download>Download individual CAD &amp; motion study (.zip)</a><a class="cart-download" href="../Pictures/ME360/Beam-Cart-SolidWorks.gif" download>Download motion GIF</a><a class="cart-download" href="Reports/ME360-Full-Cycle-Reconstruction.zip" download>Download full-cycle plots &amp; data</a></div>
+        </div>
+        <div class="cart-video-grid" style="grid-template-columns: minmax(0, 1fr);">
+            <figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-SolidWorks.mp4" data-media-type="video" data-poster="Pictures/ME360/Beam-Cart-SolidWorks-Poster.jpg" data-fit="contain" data-alt="Individual SolidWorks wheeled-cart motion study moving outward and returning with an upright bar"><span class="media-filename">Pictures/ME360/Beam-Cart-SolidWorks.mp4</span></div><figcaption class="caption">SolidWorks motion playback &#183; complete saved interval, original timing &#183; silent clip</figcaption></figure>
+        </div>
+        <div class="cart-reconstruction">
+            <figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-Full-Cycle-Reactions.png" data-media-type="image" data-fit="contain" data-alt="Reconstructed front and rear edge-support forces across the complete zero-to-nine-second out-and-back reference, with minimum support about 0.034 times bar weight"><span class="media-filename">Pictures/ME360/Beam-Cart-Full-Cycle-Reactions.png</span></div><figcaption class="caption">Full-cycle support-force reconstruction. Front and rear loads exchange as acceleration changes direction; each carries half the weight at final rest.</figcaption></figure>
+            <figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-Full-Cycle-Motion.png" data-media-type="image" data-fit="contain" data-alt="Reconstructed position, velocity and acceleration for a ten-foot outward move and return, with peak velocity sixty inches per second and acceleration thirty inches per second squared"><span class="media-filename">Pictures/ME360/Beam-Cart-Full-Cycle-Motion.png</span></div><figcaption class="caption">Reference position, velocity, and acceleration over 0&#8211;9 s. The dashed acceleration lines mark the ideal tipping limit.</figcaption></figure>
+        </div>
+        <details><summary>Earlier linear-motor acceleration check</summary>
+            <p>The initial platform/bar/floor model used gravity and a linear motor. Its acceleration plot reaches approximately 30 in/s^2 after startup. The mate-force investigation showed why the vertical supports must be separated from other constraints before using their reactions to identify tipping.</p>
+            <div class="image-block cart-initial-study"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-Acceleration-Test.png" data-media-type="image" data-fit="contain" data-alt="Initial SolidWorks linear-acceleration plot reaching approximately 30 inches per second squared"><span class="media-filename">Pictures/ME360/Beam-Cart-Acceleration-Test.png</span></div><figcaption class="caption">Initial linear-motor acceleration check.</figcaption></figure></div>
+        </details>
+    </section>
+    <section class="content-section media-below" id="cart-testing">
+        <div class="text-block">
+            <h2>Final Cart Demonstrations</h2>
+            <p>The final recorded times were <strong>15 seconds at 5 ft</strong> and <strong>18 seconds at 10 ft</strong>, each for the complete outward-and-return test through the bar coming fully to rest. Both videos show the beam remaining standing. The times were confirmed from the tests; video duration includes surrounding footage and is not the timing measurement.</p>
+            <p>Early tests exposed distance overshoot and undershoot that varied with the run length. Endpoint correction could also create short stops followed by renewed motion; those abrupt changes could tip the beam. I iterated on encoder scaling, braking, and how distance error entered the speed command. The final sketch uses bounded position correction throughout a jerk-limited reference, with separate acceleration settings for outward and return travel.</p>
+            <p>The physical build uses a flat plate chassis, four spoked wheels with yellow tread, an under-mounted belt drive and encoder gearmotor, and Arduino/motor-driver electronics. My work connected the wheel design with the controller and its calibration.</p>
+        </div>
+        <div class="cart-video-grid">
+            <figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-5ft.mp4" data-media-type="video" data-poster="Pictures/ME360/Beam-Cart-5ft-Poster.jpg" data-fit="contain" data-alt="Beam-balance cart completing the shorter outward and return demonstration with the beam upright"><span class="media-filename">Pictures/ME360/Beam-Cart-5ft.mp4</span></div><figcaption class="caption">5 ft setting · confirmed time through bar settling: 15 seconds · silent clip</figcaption></figure>
+            <figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Beam-Cart-10ft.mp4" data-media-type="video" data-poster="Pictures/ME360/Beam-Cart-10ft-Poster.jpg" data-fit="contain" data-alt="Beam-balance cart completing the longer outward and return demonstration with the beam upright"><span class="media-filename">Pictures/ME360/Beam-Cart-10ft.mp4</span></div><figcaption class="caption">10 ft setting · confirmed time through bar settling: 18 seconds · silent clip</figcaption></figure>
+        </div>
+    </section>
+    <section class="content-section media-below mechanism-study" id="container-door">
+        <div class="text-block"><h2>Shipping-Container Door Linkage</h2><p class="cart-note">Shared class exercise &#183; linkage synthesis and SolidWorks assembly</p>
+        <p>We developed a one-degree-of-freedom linkage to lift an end door from its closed position onto the roof of a 20 ft container. Two pinned links guide the door around the opening while the container acts as the fixed link.</p>
+        <p>The process started with a 2D layout in Math Illustrations to choose link lengths and pivot locations. We then modeled the container, door, and links in SolidWorks and checked the movement in an assembled motion study. The initial layout used links approximately 9.376 ft and 5.984 ft long; the CAD geometry was adjusted to accommodate the door thickness and pin connections.</p></div>
+        <div class="image-block"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/ContainerCadAssemblyIso.webp" data-media-type="image" data-fit="contain" data-alt="Assembled container-door linkage in SolidWorks."><span class="media-filename">Pictures/ME360/ContainerCadAssemblyIso.webp</span></div><figcaption class="caption">Assembled container-door linkage in SolidWorks.</figcaption></figure></div>
+        <div class="cart-design-grid"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/ContainerMathIllustrationsSketch.webp" data-media-type="image" data-fit="contain" data-alt="Initial 2D layout: closed door and roof position."><span class="media-filename">Pictures/ME360/ContainerMathIllustrationsSketch.webp</span></div><figcaption class="caption">Initial 2D layout: closed door and roof position.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Container-Door-Motion.mp4" data-media-type="video" data-fit="contain" data-poster="Pictures/ME360/Container-Door-Poster.jpg" data-alt="SolidWorks animation of the container door lifting onto the roof"><span class="media-filename">Pictures/ME360/Container-Door-Motion.mp4</span></div><figcaption class="caption">Door-opening motion study &#183; silent animation.</figcaption></figure></div>
+<details><summary>Container door: layout variables and component CAD</summary><div class="extra-photos"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/ContainerMathIllustrationsVariables.webp" data-media-type="image" data-fit="contain" data-alt="Initial layout variables; dimensions in feet."><span class="media-filename">Pictures/ME360/ContainerMathIllustrationsVariables.webp</span></div><figcaption class="caption">Initial layout variables; dimensions in feet.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/ContainerCadAssemblyFront.webp" data-media-type="image" data-fit="contain" data-alt="Side view of the assembled linkage."><span class="media-filename">Pictures/ME360/ContainerCadAssemblyFront.webp</span></div><figcaption class="caption">Side view of the assembled linkage.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/ContainerCadContainer.webp" data-media-type="image" data-fit="contain" data-alt="Container body with fixed pivot holes."><span class="media-filename">Pictures/ME360/ContainerCadContainer.webp</span></div><figcaption class="caption">Container body with fixed pivot holes.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/ContainerCadDoor.webp" data-media-type="image" data-fit="contain" data-alt="Door with pin tubes along its edges."><span class="media-filename">Pictures/ME360/ContainerCadDoor.webp</span></div><figcaption class="caption">Door with pin tubes along its edges.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/ContainerCadARod.webp" data-media-type="image" data-fit="contain" data-alt="Long connecting link."><span class="media-filename">Pictures/ME360/ContainerCadARod.webp</span></div><figcaption class="caption">Long connecting link.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/ContainerCadBRod.webp" data-media-type="image" data-fit="contain" data-alt="Short connecting link."><span class="media-filename">Pictures/ME360/ContainerCadBRod.webp</span></div><figcaption class="caption">Short connecting link.</figcaption></figure></div></details></section>
+    <section class="content-section media-below mechanism-study" id="four-bar">
+        <div class="text-block"><h2>Four-Bar Mechanism</h2><p class="cart-note">Shared class exercise &#183; CAD constraints and motion analysis</p>
+        <p>We assembled a crank, coupler, and rocker between fixed bearings spaced 130 mm apart. Resolving redundant mates left one degree of freedom, so a rotary motor could drive a complete cycle.</p>
+        <p>With steel links, gravity, and a 20 rpm input, the study tracks the coupler path, midpoint velocity, motor torque, and bearing reactions. Torque ranges from -0.720 to +0.641 N&#183;m; its negative portion requires the motor to absorb energy. Peak vertical bearing loads are 13.05 N and 9.91 N.</p>
+        <p>A separate 600 rpm study reaches about 1.12 kW of modeled peak mechanical power, illustrating how sharply drive demand changes with speed.</p></div>
+        <div class="image-block"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarCadAssemblyIso.webp" data-media-type="image" data-fit="contain" data-alt="Crank, coupler, rocker, and fixed bearing supports."><span class="media-filename">Pictures/ME360/FourbarCadAssemblyIso.webp</span></div><figcaption class="caption">Crank, coupler, rocker, and fixed bearing supports.</figcaption></figure></div>
+        <div class="cart-design-grid"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarTracePath.webp" data-media-type="image" data-fit="contain" data-alt="Coupler-point path over one input revolution."><span class="media-filename">Pictures/ME360/FourbarTracePath.webp</span></div><figcaption class="caption">Coupler-point path over one input revolution.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarTorque.webp" data-media-type="image" data-fit="contain" data-alt="Motor torque at 20 rpm with gravity."><span class="media-filename">Pictures/ME360/FourbarTorque.webp</span></div><figcaption class="caption">Motor torque at 20 rpm with gravity.</figcaption></figure></div>
+<details><summary>Four-bar: velocity, bearing loads, and power</summary><div class="extra-photos"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarVelocity.webp" data-media-type="image" data-fit="contain" data-alt="Coupler midpoint velocity components at 20 rpm."><span class="media-filename">Pictures/ME360/FourbarVelocity.webp</span></div><figcaption class="caption">Coupler midpoint velocity components at 20 rpm.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarReactions.webp" data-media-type="image" data-fit="contain" data-alt="Vertical bearing reactions at 20 rpm."><span class="media-filename">Pictures/ME360/FourbarReactions.webp</span></div><figcaption class="caption">Vertical bearing reactions at 20 rpm.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarPower600rpm.webp" data-media-type="image" data-fit="contain" data-alt="Mechanical motor power at 600 rpm; negative power indicates energy absorption."><span class="media-filename">Pictures/ME360/FourbarPower600rpm.webp</span></div><figcaption class="caption">Mechanical motor power at 600 rpm; negative power indicates energy absorption.</figcaption></figure></div></details><details><summary>Four-bar: assembly and individual parts</summary><div class="extra-photos"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarCadAssemblyFront.webp" data-media-type="image" data-fit="contain" data-alt="Front view of the four-bar assembly."><span class="media-filename">Pictures/ME360/FourbarCadAssemblyFront.webp</span></div><figcaption class="caption">Front view of the four-bar assembly.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarCadCrank.webp" data-media-type="image" data-fit="contain" data-alt="Input crank."><span class="media-filename">Pictures/ME360/FourbarCadCrank.webp</span></div><figcaption class="caption">Input crank.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarCadExtension.webp" data-media-type="image" data-fit="contain" data-alt="Coupler link."><span class="media-filename">Pictures/ME360/FourbarCadExtension.webp</span></div><figcaption class="caption">Coupler link.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarCadRocker.webp" data-media-type="image" data-fit="contain" data-alt="Output rocker."><span class="media-filename">Pictures/ME360/FourbarCadRocker.webp</span></div><figcaption class="caption">Output rocker.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/FourbarCadBearing.webp" data-media-type="image" data-fit="contain" data-alt="Fixed bearing support."><span class="media-filename">Pictures/ME360/FourbarCadBearing.webp</span></div><figcaption class="caption">Fixed bearing support.</figcaption></figure></div></details></section>
     <section class="content-section media-below" id="cnc">
         <div class="text-block">
             <h2>Linear Stage &amp; CNC Drawing Exercise</h2>
@@ -134,7 +414,7 @@
             <h2>2.5 DOF Fishing Game</h2>
             <p>Our game uses a joystick to position an electromagnet over fish on a rotating platform. X and Y provide planar movement; a preset down-and-up Z motion lowers and raises the magnet. The instructor provided the general approach for an individual linear stage.</p>
             <p>My work covered the standard extrusion legs, contributions to game design and rules, electromagnet selection, and Onshape designs for the control-board enclosure and magnet attachment. I also printed the joystick housing from an online design.</p>
-        </div><div class="image-block"><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Full-Assembly-CAD.jpg" data-media-type="image" data-fit="contain" data-alt="Team CAD assembly: extrusion gantry, fish platform, joystick, and electronics enclosure."><span class="media-filename">Pictures/ME360/Full-Assembly-CAD.jpg</span></div><figcaption class="caption">Team CAD assembly: extrusion gantry, fish platform, joystick, and electronics enclosure.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/BackView.jpg" data-media-type="image" data-fit="contain" data-alt="Rear view of the assembled gantry and fish platform."><span class="media-filename">Pictures/ME360/BackView.jpg</span></div><figcaption class="caption">Rear view of the assembled gantry and fish platform.</figcaption></figure></div>
+        </div><div class="image-block"><figure class="media-slide "><div class="img-placeholder media-slot" data-media="Pictures/ME360/FullAssemblyReal.jpg" data-media-type="image" data-fit="contain" data-alt="Completed fishing game: gantry, rotating fish platform, collection cup, joystick, and electronics enclosure."><span class="media-filename">Pictures/ME360/FullAssemblyReal.jpg</span></div><figcaption class="caption">Completed fishing game: gantry, rotating fish platform, collection cup, joystick, and electronics enclosure.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/Full-Assembly-CAD.jpg" data-media-type="image" data-fit="contain" data-alt="Team CAD assembly: extrusion gantry, fish platform, joystick, and electronics enclosure."><span class="media-filename">Pictures/ME360/Full-Assembly-CAD.jpg</span></div><figcaption class="caption">Team CAD assembly: extrusion gantry, fish platform, joystick, and electronics enclosure.</figcaption></figure><figure class="media-slide"><div class="img-placeholder media-slot" data-media="Pictures/ME360/BackView.jpg" data-media-type="image" data-fit="contain" data-alt="Rear view of the assembled gantry and fish platform."><span class="media-filename">Pictures/ME360/BackView.jpg</span></div><figcaption class="caption">Rear view of the assembled gantry and fish platform.</figcaption></figure></div>
     </section>
     <section class="content-section media-below" id="magnet-mount">
         <div class="text-block">
@@ -152,9 +432,9 @@
     </section>
     <section class="content-section">
         <div class="text-block">
-            <h2>Demonstration &amp; Lessons</h2>
+            <h2>Fishing Game: Demonstration &amp; Lessons</h2>
             <p>The fishing game worked in the final demonstration. Loose, unsoldered wiring caused connection problems that we corrected shortly before presenting. The magnet attachment, added the day before, helped its alignment. More secure electrical connections would be the first improvement for another build.</p>
-            <p>We did not record quantitative performance measurements.</p>
+            <p>We did not record quantitative performance measurements for the fishing game.</p>
         </div>
     </section>
     <footer style="padding: 3rem 10%; background: #000; color: #888; font-size: .8rem; border-top: 1px solid #333;">ALEXANDER TONG // BU MECHANICAL ENGINEERING // ME 360</footer>
