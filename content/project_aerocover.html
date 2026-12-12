@@ -152,14 +152,14 @@
         <a href="index.html#flight-hardware" class="back-link"><svg class="ui-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> Flight Hardware</a>
         <h1>Aerodynamic <span>Downcomer Fairing</span></h1>
         <p class="project-meta-line">Project Lead · BURPG · In progress</p>
-        <p class="project-overview">Leading a four-person fairing trade supported by first-order aerodynamic and thermal screening. My legacy-fairing SST Fluent baseline at Mach 2.81 and 33,000 ft yielded 58.2 lbf simulated drag; thermal modeling, validation, and the adjoint workflow are in development.</p>
-        <p class="project-status-line">SST baseline complete · NACA validation and optimization workflow in development</p>
+        <p class="project-overview">Led a four-person fairing trade that moved the team toward redesign. Preliminary screening estimated a 43% lower drag coefficient for a revised nose profile at Mach 2.81 and 33,000 ft. The current thermal design uses a stagnation-temperature input of about 665°F.</p>
+        <p class="project-status-line">Redesign selected · Candidate CFD and thermal verification in progress</p>
     </header>
     <section class="content-section">
         <div class="text-block">
             <h2>My Role: Define the Trade, Then Narrow It</h2>
             <p>I lead development of Argo’s external downcomer fairing, setting the shared requirements and analysis plan. I developed preliminary Icarus baseline calculations, screened aerodynamic and thermal loads, investigated mounting and manufacturing options, and led the September 3, 2026 conceptual design review.</p>
-            <p>I coordinated three concept studies against shared vehicle constraints. Quinn Colleran, Hannah Ruan, and Aaron Lin own the individual concept geometries credited below; I developed the common analysis, integration, and manufacturing trade.</p>
+            <p>I evaluated four fairing geometries at the conceptual design review, including the legacy baseline and three new concepts. Quinn Colleran, Hannah Ruan, and Aaron Lin own the individual concept geometries credited below; I developed the common analysis, integration, and manufacturing trade.</p>
             <ul>
                 <li><strong>Packaging:</strong> 63 in fairing length and a nominal 1.6 in height around the downcomer on an 8 in outer-diameter rocket, with space for external wiring. Final clearance awaits the fluids team’s released geometry.</li>
                 <li><strong>Flight environment:</strong> CoDR design point of approximately 28.75 psi maximum dynamic pressure; compare candidates through Mach 2.0–2.81.</li>
@@ -208,9 +208,11 @@
     <section class="content-section media-below">
         <div class="text-block">
             <h2>Baseline Characterization &amp; CFD</h2>
-            <p>I ran an Ansys Fluent k–ω SST baseline for the legacy Icarus fairing at Mach 2.81 and 33,000 ft using approximately one million cells; it yielded 58.2 lbf simulated drag. Icarus is the comparison baseline and a backup flight candidate; no final fairing or drag improvement has been established.</p>
+            <p>I ran an Ansys Fluent k–ω SST baseline for the legacy Icarus fairing at Mach 2.81 and 33,000 ft using approximately one million cells; it yielded 58.2 lbf simulated drag. Icarus remains the comparison baseline and a backup flight candidate. The team chose to pursue redesign after a separate first-order comparison.</p>
             <p>My Icarus review identified protruding fasteners, uneven surface finish, abrupt transitions, and an aft profile worth revisiting. I consulted the previous builder to connect these observations to practical issues in layup, vacuum consolidation, and wiring integration.</p>
-            <p>My hand calculations provide a screening baseline, followed by CFD of the actual mounted geometry. The dropdowns retain the inputs, equations, and assumptions so their limits are reviewable.</p>
+            <h3>Redesign Decision</h3>
+            <p>At Mach 2.81 and 33,000 ft above sea level in a standard atmosphere, the preliminary model estimated a total drag coefficient of 0.274 for the legacy fairing and 0.156 for a preliminary concept with a revised nose profile, about 43% lower. The comparison used the same skin-friction, nose, and boattail approximations for each geometry. The model omitted interference drag from the legacy fairing’s aft gap, and the candidate still needs CFD and test verification.</p>
+            <p>The dropdowns document the baseline inputs, equations, and assumptions for this screening work.</p>
             <div class="calculation-details">
                 <details><summary><span>Baseline geometry &amp; flow inputs</span></summary>
                     <table class="calculation-table"><tbody>
@@ -258,7 +260,7 @@
                     <p class="calc-source"><a href="https://babel.hathitrust.org/cgi/pt?id=mdp.39015015426904&amp;seq=50" target="_blank" rel="noopener noreferrer">Chin, p. 30, Fig. 3-14: typical boattail drag</a>; screening method from my CoDR.</p>
                 </details>
             </div>
-            <p><strong>Ansys Fluent:</strong> The legacy Icarus SST result establishes a 58.2 lbf simulation baseline for the reuse-versus-redesign trade. Validation and mesh-sensitivity work remain in progress; this is not a measured drag or a demonstrated drag reduction.</p>
+            <p><strong>Ansys Fluent:</strong> The legacy Icarus SST result provides a separate 58.2 lbf simulation baseline. Mesh-sensitivity checks and validation remain in progress.</p>
             <ul>
                 <li><strong>Common comparison:</strong> Bare vehicle, Icarus cover, and new candidates under matching flow conditions and reference-area conventions.</li>
                 <li><strong>Model checks:</strong> Establish the domain, mesh sensitivity, convergence, and force accounting before interpreting differences in drag. I am validating against <a href="https://ntrs.nasa.gov/citations/19930088905" target="_blank" rel="noopener noreferrer">NACA RM L55G28a</a>; a completed validation result has not been established.</li>
@@ -281,7 +283,8 @@
     <section class="content-section">
         <div class="text-block">
             <h2>Thermal Screening &amp; Validation Plan</h2>
-            <p>At Mach 2.81 with 236 K ambient air, I calculated approximately 609 K stagnation temperature and 579 K recovery temperature to screen the available epoxy’s temperature capability. These gas-temperature estimates motivated the loaded, heated mounting-coupon test below; they do not predict transient laminate temperature or prove thermal failure.</p>
+            <p>The current fairing design uses a calculated stagnation-temperature input of 665.050465°F (about 665°F) for thermal screening.</p>
+            <p>For the earlier screening case at Mach 2.81 with 236 K ambient air, I calculated approximately 609 K stagnation temperature and 579 K recovery temperature to screen the available epoxy’s temperature capability. These gas-temperature estimates motivated the loaded, heated mounting-coupon test below; they do not predict transient laminate temperature or prove thermal failure.</p>
             <div class="calculation-details"><details><summary><span>Thermal hand calculations &amp; assumptions</span></summary>
                 <p class="calc-equation">T₀ = T∞ [1 + (γ − 1)M∞² / 2]</p>
                 <p class="calc-equation">T<sub>local</sub> = T₀ / [1 + (γ − 1)M<sub>local</sub>² / 2]</p>
@@ -299,7 +302,7 @@
         <div class="text-block">
             <h2>Thermal-Resistance Model for the Oxidizer Hose</h2>
             <p>I am developing a first-principles steady-state thermal-resistance model through the fairing, enclosed air, and multilayer oxidizer hose. The model will assess flexible-line thermal feasibility against the supplier-listed 212°F operating limit.</p>
-            <p>The 212°F value is an input operating limit, not a predicted hose temperature or a demonstrated thermal margin. The thermal model and its verification remain in development.</p>
+            <p>The 212°F value is an input operating limit, not a predicted hose temperature or a demonstrated thermal margin. The thermal model and its verification remain in development, and I have yet to establish a peak hose temperature.</p>
         </div>
     </section>
     <section class="content-section" id="nosecone-investigation">
